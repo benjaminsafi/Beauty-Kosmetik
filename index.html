@@ -1,1 +1,1998 @@
 
+<!DOCTYPE html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="meta_title">GASAL BEAUTY CENTER | Kosmetikstudio in Halle (Saale)</title>
+<meta name="description" content="GASAL BEAUTY CENTER – Kosmetikstudio in Halle (Saale). Schönheit, Pflege und Eleganz. Termin anfragen." data-i18n-attr="content:meta_desc">
+<meta name="theme-color" content="#201b15">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GASAL BEAUTY CENTER | Kosmetikstudio in Halle (Saale)">
+<meta property="og:description" content="Deine Schönheit. Deine Eleganz. Dein Moment.">
+<meta property="og:locale" content="de_DE">
+<!-- TODO (nach Veröffentlichung): <link rel="canonical"> und og:image mit der echten Domain ergänzen -->
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/gasal-logo-512.png">
+<link rel="preload" as="image" href="assets/gasal-logo.webp" type="image/webp">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/jost-latin-400-normal.woff2" crossorigin>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "name": "GASAL BEAUTY CENTER",
+  "description": "Kosmetikstudio in Halle (Saale)",
+  "telephone": "+491639244456",
+  "sameAs": ["https://www.instagram.com/gasal_beauty_halle/"],
+  "address": { "@type": "PostalAddress", "streetAddress": "Weststraße 3", "postalCode": "06126", "addressLocality": "Halle (Saale)", "addressCountry": "DE" }
+}
+</script>
+
+<script>
+/* Intro nur einmal pro Sitzung und nicht bei „Bewegung reduzieren“ */
+(function(){
+  try{
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = sessionStorage.getItem('gasal-intro') === '1';
+    if(!reduce && !seen){ document.documentElement.classList.add('intro-on'); }
+  }catch(e){}
+})();
+</script>
+
+<style>
+/* ============ Schriften (lokal, keine externen Anfragen) ============ */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/jost-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/jost-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/vazirmatn-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:"Vazirmatn";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/vazirmatn-arabic-600-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+
+/* ============ Design-Tokens ============ */
+:root{
+  --bg:#060505; --bg-2:#0d0b09; --panel:#12100d;
+  --gold:#d6ad4f; --gold-hi:#f6e3a0; --gold-lo:#8d6b1f;
+  --text:#efe6d2; --muted:#a99e88; --line:rgba(214,173,79,.26); --line-hi:rgba(246,227,160,.6);
+  --gold-grad:linear-gradient(115deg,#8d6b1f 0%,#d6ad4f 24%,#fbeaa8 46%,#d6ad4f 64%,#8d6b1f 100%);
+  --font-display:"Cormorant Garamond","Times New Roman",serif;
+  --font-body:"Jost","Helvetica Neue",Arial,sans-serif;
+  --header-h:76px;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+html[lang="ar"]{--font-display:"Vazirmatn","Jost",sans-serif;--font-body:"Vazirmatn","Jost",sans-serif}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 8px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-weight:300;font-size:1.0625rem;line-height:1.75;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  background-image:
+    radial-gradient(1200px 700px at 85% -10%,rgba(214,173,79,.10),transparent 60%),
+    radial-gradient(900px 600px at -10% 40%,rgba(214,173,79,.06),transparent 60%),
+    repeating-linear-gradient(90deg,rgba(214,173,79,.028) 0 1px,transparent 1px 15px);
+  background-attachment:fixed;
+}
+html.intro-on body{overflow:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold-hi);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;line-height:1.1;margin:0;color:var(--text)}
+p{margin:0 0 1em}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;inset-inline-start:12px;top:-60px;z-index:200;background:var(--gold);color:#000;padding:10px 16px;border-radius:6px;font-weight:500;transition:top .2s}
+.skip:focus{top:12px}
+.wrap{width:min(1180px,100% - 2*clamp(20px,5vw,56px));margin-inline:auto}
+section{position:relative;padding:clamp(72px,11vw,150px) 0;overflow-x:clip}
+main,footer{overflow-x:clip}
+
+/* ============ Platzhalter-Marker ============ */
+.ph{display:inline-block;font-family:var(--font-body);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#1a1305;background:var(--gold-grad);padding:3px 9px;border-radius:999px;vertical-align:middle;line-height:1.5}
+html[lang="ar"] .ph{letter-spacing:0;text-transform:none}
+.ph-text{color:var(--muted);font-style:italic}
+
+/* ============ Intro ============ */
+.intro{display:none;position:fixed;inset:0;z-index:300;background:#030202;place-items:center;overflow:hidden}
+html.intro-on .intro{display:grid}
+.intro-inner{display:grid;justify-items:center;gap:26px;text-align:center;padding:24px}
+.intro-mark{position:relative;width:min(220px,52vw);aspect-ratio:1}
+.intro-mark img{position:absolute;inset:9%;width:82%;height:82%;border-radius:50%}
+.intro-mark svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.intro-mark circle{fill:none;stroke:url(#ig);stroke-width:1.4}
+.intro-name{font-family:"Cormorant Garamond",serif;letter-spacing:.38em;font-size:clamp(1rem,3.4vw,1.4rem);color:var(--gold-hi);margin:0;padding-inline-start:.38em;font-weight:500}
+.intro-skip{position:absolute;inset-inline-end:20px;bottom:22px;background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:999px;cursor:pointer}
+.intro-skip:hover{color:var(--gold-hi);border-color:var(--gold)}
+
+/* ============ Header ============ */
+.header{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--header-h)}
+/* Hintergrund als Pseudo-Element: backdrop-filter am Header würde das mobile Vollbild-Menü (position:fixed) einsperren */
+.header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:rgba(6,5,5,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);transition:opacity .4s}
+.header.scrolled::before{opacity:1}
+.header-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none!important}
+.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.brand span{font-family:var(--font-display);font-weight:600;letter-spacing:.2em;font-size:.95rem;white-space:nowrap}
+html[lang="ar"] .brand span{letter-spacing:.2em;font-family:"Cormorant Garamond",serif}
+.nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px)}
+.nav a{color:var(--text);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:400;position:relative;padding:6px 0;text-decoration:none}
+html[lang="ar"] .nav a{letter-spacing:0;text-transform:none;font-size:.92rem}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:center;transition:transform .45s var(--ease)}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.nav a.active{color:var(--gold-hi)}
+.header-tools{display:flex;align-items:center;gap:12px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(0,0,0,.35)}
+.lang button{border:0;background:none;color:var(--muted);font:500 .74rem var(--font-body);letter-spacing:.12em;padding:6px 13px;border-radius:999px;cursor:pointer;transition:.3s}
+.lang button[aria-pressed="true"]{background:var(--gold-grad);color:#1a1305}
+.menu-btn{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:rgba(0,0,0,.4);cursor:pointer;position:relative}
+.menu-btn span{position:absolute;left:13px;right:13px;height:1px;background:var(--gold-hi);transition:transform .4s var(--ease),opacity .3s}
+.menu-btn span:nth-child(1){top:18px}.menu-btn span:nth-child(2){top:23px}.menu-btn span:nth-child(3){top:28px}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.progress{position:absolute;inset:auto 0 0 0;height:2px;background:var(--gold-grad);transform:scaleX(0);transform-origin:0 50%}
+html[dir="rtl"] .progress{transform-origin:100% 50%}
+
+@media (max-width:1060px){
+  .menu-btn{display:block}
+  .nav{position:fixed;inset:0;z-index:-1;flex-direction:column;justify-content:center;gap:6px;background:radial-gradient(700px 500px at 50% 30%,rgba(214,173,79,.12),transparent 70%),rgba(4,3,3,.985);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+  .nav.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nav a{font-family:var(--font-display);font-size:clamp(1.6rem,6vw,2.2rem);letter-spacing:.08em;text-transform:none;padding:10px 0}
+  html[lang="ar"] .nav a{font-size:1.5rem}
+  .brand span{display:none}
+}
+@media (min-width:1061px){.brand span{display:inline}}
+@media (max-width:420px){.lang button{padding:6px 10px}}
+
+/* ============ Buttons ============ */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 30px;border-radius:999px;font:500 .8rem var(--font-body);letter-spacing:.18em;text-transform:uppercase;border:1px solid transparent;cursor:pointer;text-decoration:none!important;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s,color .4s}
+html[lang="ar"] .btn{letter-spacing:0;text-transform:none;font-size:.95rem}
+.btn::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,250,220,.75) 50%,transparent 65%);transform:translateX(-130%);transition:transform .9s var(--ease)}
+.btn:hover::after{transform:translateX(130%)}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold-grad);background-size:160% 100%;color:#1a1305;box-shadow:0 10px 34px -12px rgba(214,173,79,.65),inset 0 0 0 1px rgba(255,244,200,.35)}
+.btn-gold:hover{box-shadow:0 16px 44px -12px rgba(246,227,160,.75),inset 0 0 0 1px rgba(255,244,200,.6)}
+.btn-line{color:var(--gold-hi);border-color:var(--line-hi);background:rgba(0,0,0,.25)}
+.btn-line:hover{border-color:var(--gold-hi);background:rgba(214,173,79,.08)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ============ Hero ============ */
+.hero{position:relative;min-height:100svh;padding:calc(var(--header-h) + 20px) 0 56px;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(60% 55% at 72% 46%,rgba(214,173,79,.20),transparent 70%),
+  radial-gradient(40% 40% at 20% 85%,rgba(214,173,79,.08),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:160px;z-index:-1;background:linear-gradient(to bottom,transparent,var(--bg))}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;touch-action:pan-y}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(20px,4vw,60px)}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:400;margin-bottom:26px}
+html[lang="ar"] .eyebrow{letter-spacing:.04em;text-transform:none;font-size:.95rem}
+.eyebrow::before{content:"";width:42px;height:1px;background:var(--gold-grad)}
+.hero h1{display:flex;flex-direction:column;gap:6px;font-family:"Cormorant Garamond","Times New Roman",serif}
+.gold-text{background:var(--gold-grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shimmer 9s linear infinite}
+@keyframes shimmer{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.h1-a{font-size:clamp(3.6rem,10.5vw,8.2rem);letter-spacing:.06em;font-weight:600;line-height:.95}
+.h1-b{font-size:clamp(1.05rem,2.8vw,2rem);letter-spacing:.5em;font-weight:500;padding-inline-start:.2em}
+.hero-sub{font-family:var(--font-display);font-style:italic;font-size:clamp(1.35rem,2.9vw,2.1rem);line-height:1.35;color:var(--text);margin:30px 0 38px;max-width:30ch;font-weight:500}
+html[lang="ar"] .hero-sub{font-style:normal;font-size:clamp(1.15rem,2.4vw,1.7rem);line-height:1.8}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px}
+.hero-stage{position:relative;aspect-ratio:1;width:min(100%,520px);justify-self:center}
+.hero-fallback{position:absolute;inset:4%;width:92%;height:92%;border-radius:50%;box-shadow:0 0 90px -10px rgba(214,173,79,.5),0 0 0 1px var(--line-hi);transition:opacity .8s;animation:float 7s ease-in-out infinite}
+.hero.gl-ready .hero-fallback{opacity:0;visibility:hidden}
+.hero-fallback::after{content:""}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;z-index:2}
+html[lang="ar"] .scroll-cue{letter-spacing:0;font-size:.8rem;text-transform:none}
+.scroll-cue i{width:1px;height:38px;background:linear-gradient(var(--gold),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:860px){
+  .hero{align-items:flex-start;padding-top:calc(var(--header-h) + 6px)}
+  .hero-grid{grid-template-columns:1fr;gap:0;text-align:center;justify-items:center}
+  .hero-stage{order:-1;width:min(74vw,330px,40svh);margin-bottom:6px}
+  .eyebrow{margin-bottom:16px;font-size:.66rem;letter-spacing:.24em}
+  .eyebrow::before{display:none}
+  .hero h1{align-items:center}
+  .hero-sub{margin:20px auto 26px}
+  .hero-cta{justify-content:center}
+  .btn{padding:14px 24px;font-size:.74rem}
+}
+
+/* ============ Laufband ============ */
+.band{border-block:1px solid var(--line);background:rgba(214,173,79,.04);overflow:hidden;padding:15px 0;position:relative;z-index:1}
+.band-track{display:flex;gap:44px;width:max-content;animation:band 38s linear infinite;font-family:var(--font-display);font-size:1.25rem;letter-spacing:.34em;color:var(--gold);white-space:nowrap}
+.band-track span::after{content:"◆";margin-inline-start:44px;font-size:.55em;vertical-align:middle;color:var(--gold-lo)}
+@keyframes band{to{transform:translateX(-50%)}}
+html[dir="rtl"] .band-track{animation-direction:reverse}
+
+/* ============ Sektions-Kopf ============ */
+.sec-head{text-align:center;max-width:760px;margin:0 auto clamp(40px,6vw,78px)}
+.sec-head .eyebrow{margin-bottom:18px}
+.sec-head .eyebrow::before{display:none}
+.sec-head h2{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:500}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px auto;color:var(--gold);transform-origin:center}
+.divider::before,.divider::after{content:"";height:1px;width:clamp(50px,12vw,120px);background:linear-gradient(90deg,transparent,var(--gold))}
+.divider::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.divider b{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 14px var(--gold)}
+.sec-head p{color:var(--muted);margin-inline:auto;max-width:56ch}
+.notice{display:flex;gap:12px;align-items:flex-start;justify-content:center;flex-wrap:wrap;margin:18px auto 0;padding:12px 18px;border:1px dashed var(--line-hi);border-radius:12px;color:var(--muted);font-size:.9rem;max-width:640px;line-height:1.55}
+
+/* ============ Karten (gold/schwarz) ============ */
+.card{position:relative;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#16130e 0%,#0a0908 70%);box-shadow:0 34px 60px -34px #000,inset 0 0 0 1px rgba(255,235,170,.03);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(246,227,160,.55),transparent 35%,transparent 65%,rgba(214,173,79,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7;transition:opacity .5s}
+.card:hover::before{opacity:1}
+
+/* ============ Über uns ============ */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.about-logo{position:relative;justify-self:center;width:min(100%,430px)}
+.about-logo::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(214,173,79,.28),transparent 72%);z-index:-1}
+.about-logo .ring{position:absolute;inset:-4%;width:108%;height:108%;animation:spin 60s linear infinite}
+.about-logo .ring circle{fill:none;stroke:var(--gold);stroke-width:.35;stroke-dasharray:1.2 2.6;opacity:.8}
+.about-logo img{width:100%;aspect-ratio:1/1;border-radius:50%;box-shadow:0 30px 80px -20px #000,0 0 0 1px var(--line-hi)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-copy h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:14px 0 22px}
+.about-copy p{color:#d8ccb4}
+.lead{font-family:var(--font-display);font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.5;color:var(--text)!important;font-weight:500}
+html[lang="ar"] .lead{font-size:1.2rem;line-height:1.9}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.about-logo{width:min(78%,340px)}}
+
+/* ============ Leistungen ============ */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.svc{padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:14px;min-height:300px;transform-style:preserve-3d;transition:transform .35s var(--ease),box-shadow .5s;will-change:transform}
+.svc::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(246,227,160,.16),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.svc:hover::after{opacity:1}
+.svc:hover{box-shadow:0 44px 70px -32px #000,0 0 50px -20px rgba(214,173,79,.4)}
+.svc-top{display:flex;justify-content:space-between;align-items:center}
+.svc-no{font-family:var(--font-display);font-size:1.1rem;letter-spacing:.2em;color:var(--gold-lo)}
+.svc-ico{width:54px;height:54px;border-radius:50%;border:1px solid var(--line-hi);display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(246,227,160,.18),transparent 70%)}
+.svc-ico svg{width:26px;height:26px;fill:none;stroke:var(--gold-hi);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:1.75rem;margin-top:8px;font-weight:600}
+html[lang="ar"] .svc h3{font-size:1.35rem}
+.svc p{color:var(--muted);font-size:.98rem;margin:0}
+.svc-link{margin-top:auto;color:var(--gold-hi);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px;padding-top:14px;text-decoration:none!important;background:none;border:0;font-family:inherit;cursor:pointer;text-align:start}
+html[lang="ar"] .svc-link{letter-spacing:0;text-transform:none;font-size:.9rem}
+.svc-link i{display:inline-block;width:26px;height:1px;background:var(--gold);position:relative;transition:width .5s var(--ease)}
+.svc-link:hover i{width:46px}
+html[dir="rtl"] .svc-link i{transform:scaleX(-1)}
+@media (max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.services{grid-template-columns:1fr}.svc{min-height:0}}
+
+/* ============ Preisliste ============ */
+.price-card{max-width:860px;margin-inline:auto;padding:clamp(18px,3vw,38px)}
+.price-row{display:flex;align-items:baseline;gap:14px;padding:18px 6px;border-bottom:1px solid rgba(214,173,79,.14)}
+.price-row:last-of-type{border-bottom:0}
+.price-row h3{font-size:1.5rem;font-weight:500;white-space:nowrap}
+html[lang="ar"] .price-row h3{font-size:1.15rem;white-space:normal}
+.price-row .dots{flex:1;border-bottom:1px dotted rgba(214,173,79,.4);transform:translateY(-5px);min-width:20px}
+.price-row .val{color:var(--gold-hi);white-space:nowrap}
+.price-note{text-align:center;color:var(--muted);font-size:.92rem;margin:22px 0 0}
+@media (max-width:520px){.price-row h3{white-space:normal;font-size:1.25rem}}
+
+/* ============ Galerie ============ */
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(110px,14vw,190px);gap:clamp(10px,1.6vw,20px)}
+.tile{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:
+  radial-gradient(120% 90% at 20% 10%,rgba(214,173,79,.2),transparent 55%),
+  linear-gradient(160deg,#17130d,#090807);display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+html[lang="ar"] .tile{letter-spacing:0;text-transform:none;font-size:.95rem}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(246,227,160,.14) 50%,transparent 60%);transform:translateX(-120%);animation:sweep 7s ease-in-out infinite}
+.tile:nth-child(2)::before{animation-delay:1.2s}.tile:nth-child(3)::before{animation-delay:2.4s}.tile:nth-child(4)::before{animation-delay:3.6s}.tile:nth-child(5)::before{animation-delay:4.8s}.tile:nth-child(6)::before{animation-delay:6s}
+@keyframes sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.tile img{position:absolute;width:34%;opacity:.16;filter:grayscale(.3)}
+.tile span{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;align-items:center}
+.t1{grid-column:span 5;grid-row:span 2}.t2{grid-column:span 4;grid-row:span 1}.t3{grid-column:span 3;grid-row:span 2}
+.t4{grid-column:span 4;grid-row:span 1}.t5{grid-column:span 4;grid-row:span 1}.t6{grid-column:span 8;grid-row:span 1}
+@media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1;grid-row:span 1}.t1,.t6{grid-column:span 2}}
+
+/* ============ Vorher / Nachher ============ */
+.ba-wrap{max-width:880px;margin-inline:auto}
+.ba{--pos:50%;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid var(--line-hi);direction:ltr;user-select:none;touch-action:pan-y;background:#0a0908}
+.ba-layer{position:absolute;inset:0;display:grid;place-items:center;font-size:.85rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.ba-layer.before{background:linear-gradient(135deg,#1c1812,#0b0a08)}
+.ba-layer.after{background:linear-gradient(135deg,#3a2c10,#14100a 60%,#2a1f09);clip-path:inset(0 0 0 var(--pos));color:var(--gold-hi)}
+.ba-layer span{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ba-layer.before{place-items:center start;padding-inline-start:12%}.ba-layer.after{place-items:center end;padding-inline-end:12%}
+html[lang="ar"] .ba-layer{letter-spacing:0;text-transform:none;font-size:1rem}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:var(--gold-grad);transform:translateX(-1px);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:var(--pos);width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);background:var(--bg);border:1px solid var(--gold-hi);display:grid;place-items:center;pointer-events:none;box-shadow:0 0 30px rgba(214,173,79,.5);color:var(--gold-hi);font-size:.9rem;letter-spacing:-.1em}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:focus-within{outline:2px solid var(--gold-hi);outline-offset:3px}
+.ba-note{text-align:center;color:var(--muted);font-size:.92rem;margin-top:18px}
+
+/* ============ Bewertungen ============ */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.review{padding:34px 30px;display:flex;flex-direction:column;gap:14px;min-height:220px}
+.review .q{font-family:var(--font-display);font-size:4.2rem;line-height:.5;color:var(--gold-lo);height:30px}
+.review p{color:var(--muted);font-style:italic;margin:0}
+.review .who{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .review .who{letter-spacing:0;text-transform:none}
+.stars{color:var(--gold-lo);letter-spacing:.2em}
+@media (max-width:900px){.reviews{grid-template-columns:1fr}}
+
+/* ============ Termin ============ */
+.book{display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden}
+.book-side{padding:clamp(28px,4vw,54px);background:radial-gradient(90% 70% at 20% 0%,rgba(214,173,79,.2),transparent 70%),#0c0a08;border-inline-end:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.book-side h2{font-size:clamp(2rem,4vw,3rem)}
+.book-side p{color:var(--muted)}
+.cfg{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px dashed var(--line-hi);border-radius:12px;font-size:.9rem;color:#e9dcc0;background:rgba(214,173,79,.06);line-height:1.55}
+.book-form{padding:clamp(24px,4vw,54px);display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+label,.f legend{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:400}
+html[lang="ar"] label{letter-spacing:0;text-transform:none;font-size:.9rem}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--text);background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:50px;transition:border-color .3s,box-shadow .3s;color-scheme:dark}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-hi);box-shadow:0 0 0 3px rgba(214,173,79,.18)}
+select option{background:#14110d}
+.check{flex-direction:row;align-items:flex-start;gap:12px;font-size:.88rem;color:var(--muted);letter-spacing:0;text-transform:none}
+.check input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:#d6ad4f;flex:none}
+.check label{letter-spacing:0;text-transform:none;font-size:.88rem;color:var(--muted)}
+.form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.status{grid-column:1/-1;min-height:1.5em;font-size:.95rem;padding:0;border-radius:10px;color:var(--gold-hi)}
+.status.show{padding:13px 16px;border:1px solid var(--line-hi);background:rgba(214,173,79,.08)}
+.status.err{color:#f2b8a8;border-color:rgba(242,184,168,.5);background:rgba(160,60,40,.12)}
+@media (max-width:900px){.book{grid-template-columns:1fr}.book-side{border-inline-end:0;border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.book-form{grid-template-columns:1fr}}
+
+/* ============ Kontakt ============ */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px)}
+.info{padding:clamp(26px,3vw,38px)}
+.info h3{font-size:1.7rem;margin-bottom:18px;font-weight:600}
+html[lang="ar"] .info h3{font-size:1.3rem}
+.info dl{margin:0;display:grid;gap:14px}
+.info dt{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+html[lang="ar"] .info dt{letter-spacing:0;text-transform:none;font-size:.85rem}
+.info dd{margin:2px 0 0;color:#d8ccb4;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid rgba(214,173,79,.12);color:#d8ccb4}
+.hours li:last-child{border-bottom:0}
+.map{margin-top:clamp(16px,2vw,28px);min-height:280px;display:grid;place-items:center;text-align:center;padding:30px;background:
+  repeating-linear-gradient(0deg,rgba(214,173,79,.06) 0 1px,transparent 1px 38px),
+  repeating-linear-gradient(90deg,rgba(214,173,79,.06) 0 1px,transparent 1px 38px),
+  radial-gradient(60% 80% at 50% 50%,rgba(214,173,79,.12),transparent 70%),#0b0908}
+.map-in{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:520px;color:var(--muted)}
+.pin{width:46px;height:46px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--gold-grad);position:relative;box-shadow:0 0 36px rgba(214,173,79,.5)}
+.pin::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#0b0908}
+.map h3{font-size:1.8rem;color:var(--text)}
+@media (max-width:980px){.contact{grid-template-columns:1fr}}
+
+/* ============ Social ============ */
+.social{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.soc{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.soc h3{font-size:2rem;font-weight:600}
+.soc p{color:var(--muted);margin:0}
+.soc small{color:var(--muted)}
+@media (max-width:720px){.social{grid-template-columns:1fr}}
+
+/* ============ Rechtliches ============ */
+.legal{padding:clamp(54px,8vw,100px) 0;border-top:1px solid var(--line);background:rgba(0,0,0,.35)}
+.legal h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:8px}
+.legal h3{font-size:1.4rem;margin:26px 0 6px;color:var(--gold-hi);font-weight:600}
+html[lang="ar"] .legal h3{font-size:1.1rem}
+.legal p,.legal li{color:#cfc3aa;font-size:.98rem}
+.legal .wrap{max-width:860px}
+.legal ul{padding-inline-start:20px}
+.legal .warn{margin:14px 0 26px}
+
+/* ============ Footer ============ */
+.footer{padding:56px 0 40px;border-top:1px solid var(--line);text-align:center}
+.footer img{width:84px;height:84px;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 0 1px var(--line-hi),0 0 50px -10px rgba(214,173,79,.5)}
+.footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:18px 0 22px}
+.footer nav a{color:var(--muted);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+html[lang="ar"] .footer nav a{letter-spacing:0;text-transform:none;font-size:.9rem}
+.footer small{color:var(--muted)}
+
+/* ============ Bewegung reduzieren ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .band-track{animation:none}
+}
+
+.map-in{gap:20px}
+.loc3d{display:flex;align-items:center;gap:22px;text-align:start;color:var(--text);text-decoration:none!important;padding:22px 30px;border-radius:26px;background:linear-gradient(160deg,#16120e,#0e0b09);border:1px solid var(--line-hi);box-shadow:0 28px 40px -22px var(--shadow),inset 0 0 0 1px rgba(255,235,170,.06);transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s var(--ease),box-shadow .4s;will-change:transform}
+.loc3d:hover,.loc3d:focus-visible{box-shadow:0 38px 50px -22px var(--shadow),0 0 40px -14px rgba(214,173,79,.65)}
+.loc3d .pin-wrap{flex:none;display:grid;place-items:center;width:64px;height:76px;transform:translateZ(46px);animation:bob 3.4s ease-in-out infinite}
+.loc3d .pin{display:block;margin-top:-8px}
+.loc3d .pin-wrap::after{content:"";position:absolute;width:30px;height:8px;border-radius:50%;background:var(--shadow);filter:blur(4px);transform:translateY(34px)}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.loc3d .l-text{display:block;transform:translateZ(26px)}
+.loc3d strong{display:block;font-family:var(--font-display);font-size:1.6rem;font-weight:600;line-height:1.2;color:var(--text)}
+.loc3d small{display:block;margin-top:6px;color:var(--muted);font-size:.9rem;line-height:1.4}
+.loc3d .go{display:inline-flex;align-items:center;gap:10px;margin-top:12px;color:var(--gold-hi);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+html[lang="ar"] .loc3d .go{letter-spacing:0;text-transform:none;font-size:.9rem}
+.loc3d .go i{display:inline-block;width:26px;height:1px;background:var(--gold);transition:width .5s var(--ease)}
+.loc3d:hover .go i{width:44px}
+html[dir="rtl"] .loc3d .go i{transform:scaleX(-1)}
+@media (max-width:480px){.loc3d{padding:18px 20px;gap:16px}.loc3d strong{font-size:1.35rem}}
+
+/* ============ Ablauf, FAQ, Schnellkontakt ============ */
+.steps{list-style:none;margin:0 0 clamp(36px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
+.step{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:10px}
+.step-no{font-family:var(--font-display);font-size:2.6rem;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.step h3{font-size:1.6rem;font-weight:600}
+html[lang="ar"] .step h3{font-size:1.25rem}
+.step p{margin:0;color:var(--muted)}
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.faq details{border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,#16120e,#0e0b09);padding:0 22px;transition:box-shadow .4s}
+.faq details[open]{box-shadow:0 20px 36px -26px var(--shadow);border-color:var(--line-hi)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-family:var(--font-display);font-size:1.3rem;font-weight:600;color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--font-body);font-weight:300;font-size:1.6rem;color:var(--gold);transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+html[lang="ar"] .faq summary{font-size:1.05rem}
+.faq details p{margin:0 0 18px;color:var(--muted)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+
+
+/* ====================================================================
+   DARK CINEMATIC LUXURY – Überarbeitung
+   ==================================================================== */
+:root{
+  --bg:#201b15; --bg-2:#181410; --panel:#19150f;
+  --gold:#d8b46a; --gold-hi:#f4e1b4; --gold-lo:#9b7b3f;
+  --text:#f2eadc; --muted:#a99f8e;
+  --line:rgba(216,180,106,.22); --line-hi:rgba(244,225,180,.5);
+  --gold-grad:linear-gradient(115deg,#9b7b3f 0%,#d8b46a 26%,#fff0c8 48%,#d8b46a 66%,#9b7b3f 100%);
+  --shadow:rgba(0,0,0,.72);
+}
+body{
+  background-color:#201b15;
+  background-image:
+    radial-gradient(1100px 700px at 82% -8%,rgba(216,180,106,.15),transparent 62%),
+    radial-gradient(900px 600px at -8% 46%,rgba(150,104,50,.14),transparent 60%);
+  background-attachment:fixed;
+}
+/* Filmkorn + Vignette (sehr dezent) */
+body::before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(0,0,0,.16))}
+main,footer{position:relative}
+.skip{color:#000}
+.ph{color:#1a1305}
+
+/* 3D-Szene (feststehende Leinwand hinter dem Inhalt) */
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;display:block}
+
+/* ============ Hero ============ */
+.hero{min-height:100svh;padding:calc(var(--header-h) + 24px) 0 64px}
+.hero::before{background:
+  radial-gradient(55% 60% at 74% 48%,rgba(216,180,106,.16),transparent 70%),
+  radial-gradient(35% 40% at 12% 90%,rgba(120,84,40,.14),transparent 70%)}
+.hero::after{height:200px;background:linear-gradient(to bottom,transparent,var(--bg))}
+.sky{position:fixed;inset:0;width:100%;height:100vh;z-index:0;pointer-events:none;background:
+  radial-gradient(48% 40% at 88% 18%,rgba(140,90,230,.13),transparent 70%),
+  radial-gradient(44% 36% at 8% 62%,rgba(60,130,230,.09),transparent 70%),
+  radial-gradient(46% 38% at 80% 92%,rgba(230,90,160,.09),transparent 70%),
+  radial-gradient(40% 34% at 30% 12%,rgba(22,138,104,.10),transparent 70%)}
+.sky canvas{display:block;width:100%;height:100%}
+@media (hover:none){body{background-attachment:scroll!important}}
+.hero-nebula{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(46% 62% at 76% 48%,rgba(22,138,104,.38),rgba(12,78,62,.18) 48%,transparent 72%),
+  radial-gradient(40% 48% at 10% 92%,rgba(16,86,70,.22),transparent 70%),
+  radial-gradient(34% 40% at 58% 6%,rgba(216,180,106,.12),transparent 70%),
+  radial-gradient(38% 46% at 92% 14%,rgba(140,90,230,.20),transparent 70%),
+  radial-gradient(34% 40% at 40% 70%,rgba(60,130,230,.12),transparent 72%),
+  radial-gradient(30% 36% at 98% 88%,rgba(230,90,160,.14),transparent 70%)}
+.hero-stars{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+@media (max-width:860px){.hero-nebula{background:
+  radial-gradient(70% 38% at 50% 28%,rgba(22,138,104,.38),rgba(12,78,62,.18) 50%,transparent 74%),
+  radial-gradient(60% 30% at 20% 95%,rgba(16,86,70,.22),transparent 70%),
+  radial-gradient(55% 28% at 90% 12%,rgba(140,90,230,.22),transparent 70%),
+  radial-gradient(50% 26% at 8% 60%,rgba(60,130,230,.14),transparent 70%),
+  radial-gradient(50% 26% at 95% 85%,rgba(230,90,160,.14),transparent 70%)}}
+.hero-photo{position:absolute;inset:0 0 0 auto;width:min(64%,980px);z-index:-1;opacity:0;transition:opacity 1.6s ease;
+  -webkit-mask-image:linear-gradient(to left,#000 45%,transparent 100%),linear-gradient(to top,transparent 0,#000 24%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to left,#000 45%,transparent 100%),linear-gradient(to top,transparent 0,#000 24%);mask-composite:intersect}
+.hero-photo.has-photo{opacity:.92}
+html[dir="rtl"] .hero-photo{inset:0 auto 0 0;-webkit-mask-image:linear-gradient(to right,#000 45%,transparent 100%),linear-gradient(to top,transparent 0,#000 24%);mask-image:linear-gradient(to right,#000 45%,transparent 100%),linear-gradient(to top,transparent 0,#000 24%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transform:scale(1.04);filter:contrast(1.05) saturate(.92)}
+.hero-grid{grid-template-columns:1.1fr .9fr}
+.hero h1{display:block;font-family:"Cormorant Garamond","Times New Roman",serif;font-weight:500;font-size:clamp(2.7rem,5.6vw,5.3rem);line-height:1.04;letter-spacing:-.012em;max-width:17ch;margin:0;text-wrap:balance}
+html[lang="ar"] .hero h1{font-family:"Vazirmatn","Cormorant Garamond",sans-serif;font-weight:600;font-size:clamp(2.2rem,5.2vw,4.4rem);line-height:1.35;letter-spacing:0;max-width:14ch}
+.hero .gold-text{display:inline;background:linear-gradient(105deg,#b08d4e 0%,#e8cc92 30%,#fff3d4 50%,#e8cc92 70%,#b08d4e 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.eyebrow{color:var(--gold)}
+.hero .eyebrow{margin-bottom:22px}
+.hero-sub{display:none}
+.hero-cta{margin-top:38px}
+.hero-stage{aspect-ratio:1;width:min(100%,560px)}
+.hero-fallback{box-shadow:0 0 90px -10px rgba(216,180,106,.45),0 0 0 1px var(--line-hi)}
+@media (max-width:860px){
+  .hero{align-items:flex-start;padding-top:calc(var(--header-h) + 4px)}
+  .hero-grid{grid-template-columns:1fr;gap:0;text-align:center;justify-items:center}
+  .hero .eyebrow{justify-content:center}
+  .hero-cta{justify-content:center}
+  .scroll-cue{display:none}
+  .hero-stage{width:min(80vw,360px,42svh)}
+  .hero h1{max-width:14ch;font-size:clamp(2.3rem,10vw,3.4rem);margin-inline:auto}
+}
+
+/* ============ Sektionen ============ */
+.sec-head h2{letter-spacing:-.005em}
+.divider b{box-shadow:0 0 14px rgba(216,180,106,.7)}
+.card{border-radius:22px;background:linear-gradient(165deg,#15110c 0%,#0a0807 72%);box-shadow:0 30px 56px -34px #000,inset 0 0 0 1px rgba(255,235,170,.035)}
+
+/* ============ Über uns – Studio-Visualisierung ============ */
+.about-grid{grid-template-columns:1.05fr .95fr}
+.studio{position:relative;justify-self:stretch;width:100%;aspect-ratio:4/4.6;max-height:640px;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#0a0807;box-shadow:0 50px 80px -40px #000,0 0 0 1px rgba(255,235,170,.03)}
+.studio canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.studio-tag{position:absolute;inset-inline-start:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(21,18,14,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi)}
+html[lang="ar"] .studio-tag{letter-spacing:0;text-transform:none;font-size:.8rem}
+.studio-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.studio-fallback{position:absolute;inset:0;display:none;place-items:center;background:radial-gradient(60% 60% at 50% 45%,rgba(216,180,106,.18),transparent 70%),#0a0807}
+.studio-fallback img{width:46%;border-radius:50%;box-shadow:0 0 60px -10px rgba(216,180,106,.5),0 0 0 1px var(--line-hi)}
+.studio.no-gl .studio-fallback{display:grid}
+.about-photo{margin:0;aspect-ratio:4/3.1}
+.about-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,10%) 50%;display:block}
+.about-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(21,18,14,.45));pointer-events:none}
+
+.about-copy p{color:#d6cbb6}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}.studio{aspect-ratio:4/4.2}}
+
+/* ============ Leistungen ============ */
+.services{grid-template-columns:repeat(3,1fr)}
+.svc{padding:12px 12px clamp(22px,2.4vw,30px);gap:0;min-height:0;border-radius:24px;transition:transform .35s var(--ease),box-shadow .5s,border-color .5s}
+.svc:hover{border-color:var(--line-hi);box-shadow:0 46px 70px -34px #000,0 0 60px -26px rgba(216,180,106,.5)}
+.svc-media{position:relative;aspect-ratio:5/4;border-radius:16px;overflow:hidden;display:grid;place-items:center;isolation:isolate;
+  background:radial-gradient(90% 80% at 30% 20%,rgba(216,180,106,.26),transparent 62%),radial-gradient(70% 70% at 80% 90%,rgba(120,84,40,.3),transparent 70%),linear-gradient(160deg,#17130d,#0a0807)}
+.svc-media::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,240,200,.12) 50%,transparent 60%);transform:translateX(-120%);transition:transform 1.1s var(--ease)}
+.svc:hover .svc-media::before{transform:translateX(120%)}
+.svc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform 1.2s var(--ease);filter:saturate(.92) contrast(1.04)}
+.svc-media.has-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(21,18,14,.7),transparent 55%)}
+.svc:hover .svc-media img{transform:scale(1.07)}
+.svc-ico{position:relative;z-index:1;width:84px;height:84px;border:1px solid var(--line-hi);border-radius:50%;display:grid;place-items:center;background:rgba(21,18,14,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 40px -8px rgba(216,180,106,.45);transform:translate3d(calc(var(--tx,0)*12px),calc(var(--ty,0)*12px),0);transition:box-shadow .5s,border-color .5s}
+.svc-ico svg{width:36px;height:36px;stroke-width:1.1}
+.svc-media.has-photo .svc-ico{display:none}
+.svc:hover .svc-ico{box-shadow:0 0 56px -4px rgba(244,225,180,.6);border-color:var(--gold-hi)}
+.svc-no{position:absolute;z-index:3;top:14px;inset-inline-start:16px;font-family:var(--font-display);font-size:1rem;letter-spacing:.22em;color:var(--gold-hi)}
+.svc h3{padding-inline:12px;margin-top:20px;font-size:1.7rem}
+.svc p{padding-inline:12px;margin-top:8px}
+.svc-link{padding-inline:12px;padding-top:18px}
+@media (max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.services{grid-template-columns:1fr}.svc-media{aspect-ratio:16/10}}
+
+/* ============ Preisliste ============ */
+.price-card{max-width:880px;border-radius:26px;padding:clamp(10px,2vw,22px) clamp(18px,3vw,40px)}
+.price-row{padding:22px 4px;border-bottom:1px solid rgba(216,180,106,.14)}
+.price-row h3{font-size:1.55rem}
+
+/* ============ Galerie ============ */
+.gallery{gap:clamp(10px,1.4vw,18px)}
+.tile{display:grid;border:1px solid var(--line);border-radius:22px;padding:0;font:inherit;cursor:default;isolation:isolate;
+  background:radial-gradient(110% 90% at 20% 8%,rgba(216,180,106,.2),transparent 58%),linear-gradient(160deg,#17130d,#090807);
+  transition:border-color .5s,transform .6s var(--ease),box-shadow .6s}
+.tile>img{display:none}
+.tile.has-photo{cursor:zoom-in}
+.tile .tile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform 1.3s var(--ease),filter .6s;display:block;filter:saturate(.92) contrast(1.04)}
+.tile.has-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(21,18,14,.62),transparent 50%);opacity:.8;transition:opacity .5s}
+.tile.has-photo:hover,.tile.has-photo:focus-visible{border-color:var(--line-hi);box-shadow:0 40px 60px -34px #000,0 0 50px -24px rgba(216,180,106,.5);transform:translateY(-4px)}
+.tile.has-photo:hover .tile-photo{transform:scale(1.07)}
+.tile.has-photo>span{display:none}
+.tile-zoom{position:absolute;z-index:2;inset-inline-end:14px;bottom:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-hi);display:none;place-items:center;background:rgba(21,18,14,.5);color:var(--gold-hi);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .5s var(--ease)}
+.tile.has-photo .tile-zoom{display:grid}
+.tile:hover .tile-zoom{transform:scale(1.1)}
+.tile-zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:400;display:none;background:rgba(4,3,3,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lb.open{display:block}
+.lb-stage{position:absolute;inset:clamp(56px,8vh,88px) clamp(16px,6vw,96px);display:grid;place-items:center;touch-action:pan-y}
+.lb-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 40px 90px -20px #000,0 0 0 1px var(--line);will-change:transform,opacity}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid var(--line-hi);background:rgba(21,18,14,.6);color:var(--gold-hi);display:grid;place-items:center;cursor:pointer;transition:background .3s,transform .4s var(--ease)}
+.lb-btn:hover{background:rgba(216,180,106,.16);transform:scale(1.06)}
+.lb-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.lb-close{top:16px;inset-inline-end:16px}
+.lb-prev{inset-inline-start:14px;top:50%;margin-top:-24px}
+.lb-next{inset-inline-end:14px;top:50%;margin-top:-24px}
+html[dir="rtl"] .lb-prev svg,html[dir="rtl"] .lb-next svg{transform:scaleX(-1)}
+.lb-count{position:absolute;top:26px;inset-inline-start:22px;font-size:.78rem;letter-spacing:.22em;color:var(--muted)}
+@media (max-width:620px){.lb-prev,.lb-next{top:auto;bottom:18px;margin:0}.lb-prev{inset-inline-start:calc(50% - 60px)}.lb-next{inset-inline-end:calc(50% - 60px)}.lb-stage{inset:64px 12px 84px}}
+
+/* ============ Vorher / Nachher ============ */
+.ba{border-radius:26px;border:1px solid var(--line-hi);box-shadow:0 50px 80px -44px #000,0 0 80px -50px rgba(216,180,106,.5)}
+.ba-layer{background-size:cover;background-position:center}
+.ba-layer.before{background-color:#14110d;background-image:radial-gradient(90% 90% at 25% 20%,rgba(255,255,255,.07),transparent 60%),linear-gradient(135deg,#1c1812,#0b0a08)}
+.ba-layer.after{background-color:#241b0b;background-image:radial-gradient(90% 90% at 75% 20%,rgba(255,225,150,.2),transparent 60%),linear-gradient(135deg,#3a2c10,#14100a 60%,#2a1f09)}
+.ba-layer.has-photo>span{opacity:0}
+.ba-layer>span{flex-direction:row;gap:12px}
+.ba-layer.before{place-items:start start;padding:18px 20px}
+.ba-layer.after{place-items:start end;padding:18px 20px}
+.ba-layer>span>span:first-child{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(21,18,14,.62);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold-hi);letter-spacing:.22em;font-size:.72rem}
+html[lang="ar"] .ba-layer>span>span:first-child{letter-spacing:0;font-size:.85rem}
+.ba-line{width:1px;background:linear-gradient(to bottom,transparent,var(--gold-hi) 12%,var(--gold-hi) 88%,transparent);box-shadow:0 0 18px rgba(244,225,180,.7)}
+.ba-knob{width:54px;height:54px;background:rgba(21,18,14,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 40px rgba(216,180,106,.55)}
+/* Vorher/Nachher: Karussell mit bis zu 10 Beispielen */
+.ba-wrap{max-width:none;margin:0}
+.ba-track{display:flex;gap:clamp(12px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr;overscroll-behavior-x:contain;padding:10px max(4vw,calc((100% - min(92vw,1000px,100svh))/2)) 30px;scroll-padding-inline:max(4vw,calc((100% - min(92vw,1000px,100svh))/2));outline:none;-webkit-overflow-scrolling:touch}
+.ba-track::-webkit-scrollbar{display:none}
+.ba-track:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-2px;border-radius:12px}
+.ba-card{flex:0 0 min(92vw,1000px,100svh);scroll-snap-align:center;scroll-snap-stop:always;transition:opacity .5s,transform .5s}
+.ba-card[hidden]{display:none}
+.ba-wrap .ba{aspect-ratio:4/3;touch-action:auto}
+.ba-wrap .ba input{pointer-events:none}
+.ba-grab{position:absolute;top:0;bottom:0;left:var(--pos);width:96px;transform:translateX(-50%);z-index:3;cursor:ew-resize;touch-action:none}
+.ba-wrap .ba-knob{z-index:2}
+.ba-ctrl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:4px}
+.ba-ctrl[hidden]{display:none}
+.ba-nav{width:48px;height:48px;border-radius:50%;border:1px solid var(--line-hi);background:rgba(21,18,14,.6);color:var(--gold-hi);font-size:1.6rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.ba-nav:hover{background:rgba(216,180,106,.14);border-color:var(--gold)}
+.ba-nav:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.ba-nav:disabled{opacity:.35;cursor:default}
+.ba-count{font-family:var(--font-display);letter-spacing:.3em;color:var(--gold);min-width:5.5em;text-align:center;padding-inline-start:.3em}
+.ba-num{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;font-family:var(--font-display);letter-spacing:.3em;font-size:.9rem;color:var(--gold-hi);padding:6px 14px 6px 17px;border-radius:999px;background:rgba(21,18,14,.6);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+.ba-hint{text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.06em;margin:14px 0 0}
+@media (max-width:700px){.ba-wrap .ba{aspect-ratio:1/1.2}.ba-card{flex-basis:90vw}}
+
+/* ============ Termin ============ */
+.book{border-radius:28px}
+.book-side{background:radial-gradient(90% 70% at 20% 0%,rgba(216,180,106,.2),transparent 70%),#0c0a08}
+input,select,textarea{background:rgba(255,255,255,.035);border-radius:14px}
+input:focus,select:focus,textarea:focus{background:rgba(255,255,255,.06)}
+
+/* ============ Kontakt ============ */
+.info{border-radius:24px}
+.map{border-radius:26px;min-height:0}
+.loc3d{background:linear-gradient(160deg,#17130d,#0d0a08);box-shadow:0 30px 50px -26px #000,inset 0 0 0 1px rgba(255,235,170,.05)}
+.loc3d strong{color:var(--text)}
+.step-no{font-size:2.6rem}
+.faq details{background:linear-gradient(160deg,#15110c,#0a0807)}
+.faq details[open]{box-shadow:0 20px 36px -26px #000}
+
+@media (prefers-reduced-motion:reduce){
+  .svc-media::before,.tile .tile-photo{transition:none}
+}
+</style>
+</head>
+
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="sky" aria-hidden="true"><canvas id="sky-stars"></canvas></div>
+<a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+
+<!-- ======= Intro ======= -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-inner">
+    <div class="intro-mark">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d6b1f"/><stop offset=".5" stop-color="#fbeaa8"/><stop offset="1" stop-color="#d6ad4f"/></linearGradient></defs><circle id="intro-ring" cx="100" cy="100" r="97"/></svg>
+      <img id="intro-logo" src="assets/gasal-logo-512.webp" width="512" height="512" alt="">
+    </div>
+    <p class="intro-name" id="intro-name">GASAL BEAUTY CENTER</p>
+  </div>
+  <button type="button" class="intro-skip" id="intro-skip" data-i18n="intro_skip">Überspringen</button>
+</div>
+
+<!-- ======= Header ======= -->
+<header class="header" id="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="GASAL BEAUTY CENTER – Startseite" data-i18n-attr="aria-label:brand_label">
+      <img src="assets/gasal-logo-256.webp" width="46" height="46" alt="">
+      <span>GASAL BEAUTY CENTER</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation" data-i18n-attr="aria-label:nav_label">
+      <a href="#top" data-i18n="nav_home">Start</a>
+      <a href="#ueber-uns" data-i18n="nav_about">Über uns</a>
+      <a href="#leistungen" data-i18n="nav_services">Leistungen</a>
+      <a href="#preise" data-i18n="nav_prices">Preise</a>
+      <a href="#galerie" data-i18n="nav_gallery">Galerie</a>
+      <a href="#bewertungen" data-i18n="nav_reviews">Bewertungen</a>
+      <a href="#termin" data-i18n="nav_booking">Termin</a>
+      <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang" role="group" aria-label="Sprache wählen" data-i18n-attr="aria-label:lang_label">
+        <button type="button" data-lang="de" aria-pressed="true" lang="de">DE</button>
+        <button type="button" data-lang="ar" aria-pressed="false" lang="ar">ع</button>
+      </div>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen" data-i18n-attr="aria-label:menu_open"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+
+<!-- ======= HERO ======= -->
+<section class="hero" id="top" aria-label="Startseite" data-i18n-attr="aria-label:nav_home">
+  <div class="hero-photo" id="hero-photo" aria-hidden="true"></div>
+  <div class="hero-nebula" aria-hidden="true"></div>
+  <canvas class="hero-stars" id="hero-stars" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow" data-h data-i18n="hero_eyebrow">Kosmetikstudio · Halle (Saale)</div>
+      <h1 data-h><span class="sr-only">GASAL BEAUTY CENTER – </span><span class="gold-text" data-i18n="hero_sub">Deine Schönheit. Deine Eleganz. Dein Moment.</span></h1>
+      <div class="hero-cta" data-h>
+        <a class="btn btn-gold" href="#termin" data-i18n="cta_book">Jetzt Termin anfragen</a>
+        <a class="btn btn-line" href="#leistungen" data-i18n="cta_services">Unsere Leistungen entdecken</a>
+      </div>
+    </div>
+    <div class="hero-stage" id="hero-stage">
+      <img class="hero-fallback" id="hero-fallback" src="assets/gasal-logo.webp" width="1244" height="1244" alt="GASAL BEAUTY CENTER Logo" fetchpriority="high">
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span data-i18n="scroll">Scrollen</span><i></i></div>
+</section>
+
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    <span>GASAL BEAUTY CENTER</span><span>HALLE (SAALE)</span><span>KOSMETIKSTUDIO</span><span>GASAL BEAUTY CENTER</span><span>HALLE (SAALE)</span><span>KOSMETIKSTUDIO</span>
+    <span>GASAL BEAUTY CENTER</span><span>HALLE (SAALE)</span><span>KOSMETIKSTUDIO</span><span>GASAL BEAUTY CENTER</span><span>HALLE (SAALE)</span><span>KOSMETIKSTUDIO</span>
+  </div>
+</div>
+
+<!-- ======= ÜBER UNS ======= -->
+<section id="ueber-uns" aria-labelledby="about-h">
+  <div class="wrap about-grid">
+    <figure class="studio about-photo reveal" id="studio">
+      <img src="assets/about-studio.jpg" width="1500" height="844" alt="Illustration eines eleganten Beauty-Studios mit Spiegel, Behandlungsliege und Produktregalen" loading="lazy" decoding="async">
+      <span class="studio-tag" data-i18n="studio_tag">Visualisierung · kein Foto des Studios</span>
+    </figure>
+    <div class="about-copy" data-stagger>
+      <div class="eyebrow" data-i18n="about_eyebrow">Über uns</div>
+      <h2 id="about-h" data-i18n="about_title">Schönheit mit Anspruch</h2>
+      <p class="lead" data-i18n="about_lead">Willkommen im GASAL BEAUTY CENTER – Ihrem Kosmetikstudio in Halle (Saale).</p>
+      <p data-i18n="about_p1">Hier stehen Ihre Schönheit, Ihre Pflege und Ihr Wohlbefinden im Mittelpunkt – in einer eleganten, ruhigen Atmosphäre.</p>
+      <p><span class="ph" data-i18n="ph">Platzhalter</span> <span class="ph-text" data-i18n="about_ph">Persönlicher Text zum Studio, zum Team und zur Ausbildung folgt vom Studio.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= LEISTUNGEN ======= -->
+<section id="leistungen" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal" data-i18n="svc_eyebrow">Unsere Leistungen</div>
+      <h2 id="svc-h" class="reveal" data-i18n="svc_title">Pflege, die Sie spüren</h2>
+      <div class="divider reveal" aria-hidden="true"><b></b></div>
+      <p class="reveal" data-i18n="svc_intro">Eine Auswahl unserer Beauty-Kategorien.</p>
+      <div class="notice reveal"><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="svc_notice">Beispiel-Kategorien. Das Studio ersetzt sie durch die tatsächlichen Leistungen.</span></div>
+    </div>
+
+    <div class="services" data-stagger>
+      <article class="card svc" data-tilt>
+        <div class="svc-media" data-photo="assets/photos/svc-1.jpg"><span class="svc-no">01</span><span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></span></div>
+        <h3 data-i18n="s1_t">Gesichtspflege</h3>
+        <p data-i18n="s1_d">Pflegende Behandlungen für ein gepflegtes, strahlendes Hautbild.</p>
+        <button type="button" class="svc-link" data-pick="Gesichtspflege"><span data-i18n="svc_ask">Termin anfragen</span><i></i></button>
+      </article>
+      <article class="card svc" data-tilt>
+        <div class="svc-media" data-photo="assets/photos/svc-2.jpg"><span class="svc-no">02</span><span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21v-9h6v9z"/><path d="M10 12V8l2-5 2 5v4"/></svg></span></div>
+        <h3 data-i18n="s2_t">Make-up</h3>
+        <p data-i18n="s2_d">Stilvolles Make-up für den Alltag und für besondere Anlässe.</p>
+        <button type="button" class="svc-link" data-pick="Make-up"><span data-i18n="svc_ask">Termin anfragen</span><i></i></button>
+      </article>
+      <article class="card svc" data-tilt>
+        <div class="svc-media" data-photo="assets/photos/svc-3.jpg"><span class="svc-no">03</span><span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span></div>
+        <h3 data-i18n="s3_t">Augenbrauen &amp; Wimpern</h3>
+        <p data-i18n="s3_d">Formen und Betonen für einen ausdrucksstarken Blick.</p>
+        <button type="button" class="svc-link" data-pick="Augenbrauen & Wimpern"><span data-i18n="svc_ask">Termin anfragen</span><i></i></button>
+      </article>
+      <article class="card svc" data-tilt>
+        <div class="svc-media" data-photo="assets/photos/svc-4.jpg"><span class="svc-no">04</span><span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="11" width="10" height="10" rx="2"/><path d="M10 11V4h4v7"/></svg></span></div>
+        <h3 data-i18n="s4_t">Hände &amp; Nägel</h3>
+        <p data-i18n="s4_d">Gepflegte Hände und schöne Nägel.</p>
+        <button type="button" class="svc-link" data-pick="Hände & Nägel"><span data-i18n="svc_ask">Termin anfragen</span><i></i></button>
+      </article>
+      <article class="card svc" data-tilt>
+        <div class="svc-media" data-photo="assets/photos/svc-5.jpg"><span class="svc-no">05</span><span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6"/></svg></span></div>
+        <h3 data-i18n="s5_t">Styling</h3>
+        <p data-i18n="s5_d">Ein stimmiger Look, passend zu Ihnen.</p>
+        <button type="button" class="svc-link" data-pick="Styling"><span data-i18n="svc_ask">Termin anfragen</span><i></i></button>
+      </article>
+      <article class="card svc" data-tilt>
+        <div class="svc-media" data-photo="assets/photos/svc-6.jpg"><span class="svc-no">06</span><span class="svc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span></div>
+        <h3 data-i18n="s6_t">Beratung</h3>
+        <p data-i18n="s6_d">Persönliche Beratung zu Pflege und Produkten.</p>
+        <button type="button" class="svc-link" data-pick="Beratung"><span data-i18n="svc_ask">Termin anfragen</span><i></i></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PREISLISTE ======= -->
+<section id="preise" aria-labelledby="price-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal" data-i18n="price_eyebrow">Preisliste</div>
+      <h2 id="price-h" class="reveal" data-i18n="price_title">Transparente Preise</h2>
+      <div class="divider reveal" aria-hidden="true"><b></b></div>
+    </div>
+    <div class="card price-card reveal">
+      <div class="price-row"><h3 data-i18n="s1_t">Gesichtspflege</h3><span class="dots"></span><span class="val"><span class="ph" data-i18n="ph_price">Preis folgt</span></span></div>
+      <div class="price-row"><h3 data-i18n="s2_t">Make-up</h3><span class="dots"></span><span class="val"><span class="ph" data-i18n="ph_price">Preis folgt</span></span></div>
+      <div class="price-row"><h3 data-i18n="s3_t">Augenbrauen &amp; Wimpern</h3><span class="dots"></span><span class="val"><span class="ph" data-i18n="ph_price">Preis folgt</span></span></div>
+      <div class="price-row"><h3 data-i18n="s4_t">Hände &amp; Nägel</h3><span class="dots"></span><span class="val"><span class="ph" data-i18n="ph_price">Preis folgt</span></span></div>
+      <div class="price-row"><h3 data-i18n="s5_t">Styling</h3><span class="dots"></span><span class="val"><span class="ph" data-i18n="ph_price">Preis folgt</span></span></div>
+      <div class="price-row"><h3 data-i18n="s6_t">Beratung</h3><span class="dots"></span><span class="val"><span class="ph" data-i18n="ph_price">Preis folgt</span></span></div>
+    </div>
+    <p class="price-note reveal" data-i18n="price_note">Die Preise trägt das Studio ein. Es wurden keine Preise erfunden.</p>
+  </div>
+</section>
+
+<!-- ======= GALERIE ======= -->
+<section id="galerie" aria-labelledby="gal-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal" data-i18n="gal_eyebrow">Galerie</div>
+      <h2 id="gal-h" class="reveal" data-i18n="gal_title">Eindrücke</h2>
+      <div class="divider reveal" aria-hidden="true"><b></b></div>
+      <p class="reveal" data-i18n="gal_intro">Stimmungsbilder zur Inspiration (Symbolbilder, keine Fotos des Studios). Echte Fotos folgen.</p>
+    </div>
+    <div class="gallery" data-stagger>
+      <button type="button" class="tile t1" data-photo="assets/photos/gal-1.jpg" aria-disabled="true" tabindex="-1"><span><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="gal_ph">Bild folgt</span></span><span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+      <button type="button" class="tile t2" data-photo="assets/photos/gal-2.jpg" aria-disabled="true" tabindex="-1"><span><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="gal_ph">Bild folgt</span></span><span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+      <button type="button" class="tile t3" data-photo="assets/photos/gal-3.jpg" aria-disabled="true" tabindex="-1"><span><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="gal_ph">Bild folgt</span></span><span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+      <button type="button" class="tile t4" data-photo="assets/photos/gal-4.jpg" aria-disabled="true" tabindex="-1"><span><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="gal_ph">Bild folgt</span></span><span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+      <button type="button" class="tile t5" data-photo="assets/photos/gal-5.jpg" aria-disabled="true" tabindex="-1"><span><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="gal_ph">Bild folgt</span></span><span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+      <button type="button" class="tile t6" data-photo="assets/photos/gal-6.jpg" aria-disabled="true" tabindex="-1"><span><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="gal_ph">Bild folgt</span></span><span class="tile-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ======= VORHER & NACHHER ======= -->
+<section id="vorher-nachher" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal" data-i18n="ba_eyebrow">Vorher &amp; Nachher</div>
+      <h2 id="ba-h" class="reveal" data-i18n="ba_title">Der Unterschied</h2>
+      <div class="divider reveal" aria-hidden="true"><b></b></div>
+    </div>
+  </div>
+  <div class="ba-wrap reveal">
+    <div class="ba-track" id="ba-track" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Vorher-Nachher-Beispiele" data-i18n-attr="aria-label:ba_carousel">
+        <article class="ba-card" data-n="1" aria-roledescription="slide" aria-label="Beispiel 1">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-1-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-1-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">01</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="2" aria-roledescription="slide" aria-label="Beispiel 2">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-2-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-2-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">02</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="3" aria-roledescription="slide" aria-label="Beispiel 3">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-3-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-3-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">03</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="4" aria-roledescription="slide" aria-label="Beispiel 4">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-4-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-4-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">04</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="5" aria-roledescription="slide" aria-label="Beispiel 5">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-5-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-5-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">05</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="6" aria-roledescription="slide" aria-label="Beispiel 6">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-6-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-6-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">06</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="7" aria-roledescription="slide" aria-label="Beispiel 7">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-7-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-7-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">07</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="8" aria-roledescription="slide" aria-label="Beispiel 8">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-8-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-8-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">08</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="9" aria-roledescription="slide" aria-label="Beispiel 9">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-9-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-9-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">09</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+        <article class="ba-card" data-n="10" aria-roledescription="slide" aria-label="Beispiel 10">
+          <div class="ba">
+            <div class="ba-layer before" data-photo="assets/photos/ba-10-before.jpg"><span><span data-i18n="ba_before">Vorher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-layer after" data-photo="assets/photos/ba-10-after.jpg"><span><span data-i18n="ba_after">Nachher</span><span class="ph" data-i18n="ph">Platzhalter</span></span></div>
+            <div class="ba-line"></div><div class="ba-knob" aria-hidden="true">◂▸</div>
+            <div class="ba-grab" aria-hidden="true"></div>
+            <span class="ba-num" aria-hidden="true">10</span>
+            <input type="range" min="0" max="100" value="50" class="ba-range" aria-label="Vorher-Nachher-Regler" data-i18n-attr="aria-label:ba_slider">
+          </div>
+        </article>
+    </div>
+    <div class="wrap">
+      <div class="ba-ctrl" id="ba-ctrl">
+        <button type="button" class="ba-nav" id="ba-prev" aria-label="Zurück" data-i18n-attr="aria-label:ba_prev">‹</button>
+        <span class="ba-count" id="ba-count" aria-live="polite">1 / 1</span>
+        <button type="button" class="ba-nav" id="ba-next" aria-label="Weiter" data-i18n-attr="aria-label:ba_next">›</button>
+      </div>
+      <p class="ba-hint" data-i18n="ba_hint">Goldenen Griff ziehen zum Vergleichen · seitlich wischen für weitere Beispiele</p>
+      <p class="ba-note" data-i18n="ba_note">Der Regler funktioniert bereits. Echte Vorher-Nachher-Fotos (mit Einwilligung der Kundinnen) setzt das Studio ein.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BEWERTUNGEN ======= -->
+<section id="bewertungen" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal" data-i18n="rev_eyebrow">Kundenbewertungen</div>
+      <h2 id="rev-h" class="reveal" data-i18n="rev_title">Stimmen unserer Kundinnen</h2>
+      <div class="divider reveal" aria-hidden="true"><b></b></div>
+      <div class="notice reveal"><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="rev_notice">Hier erscheinen nur echte Bewertungen. Es werden keine Zitate erfunden.</span></div>
+    </div>
+    <div class="reviews" data-stagger>
+      <article class="card review"><div class="q" aria-hidden="true">“</div><p data-i18n="rev_ph">Echte Kundenbewertung folgt.</p><div class="who"><span class="stars" aria-hidden="true">☆☆☆☆☆</span><span data-i18n="rev_name">Name folgt</span></div></article>
+      <article class="card review"><div class="q" aria-hidden="true">“</div><p data-i18n="rev_ph">Echte Kundenbewertung folgt.</p><div class="who"><span class="stars" aria-hidden="true">☆☆☆☆☆</span><span data-i18n="rev_name">Name folgt</span></div></article>
+      <article class="card review"><div class="q" aria-hidden="true">“</div><p data-i18n="rev_ph">Echte Kundenbewertung folgt.</p><div class="who"><span class="stars" aria-hidden="true">☆☆☆☆☆</span><span data-i18n="rev_name">Name folgt</span></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======= TERMIN ======= -->
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal" data-i18n="faq_eyebrow">Gut zu wissen</div>
+      <h2 id="faq-h" class="reveal" data-i18n="faq_title">So einfach geht’s</h2>
+      <div class="divider reveal" aria-hidden="true"><b></b></div>
+    </div>
+    <ol class="steps" data-stagger>
+      <li class="card step"><span class="step-no">01</span><h3 data-i18n="st1_h">Nachricht schicken</h3><p data-i18n="st1_t">Schreib uns per WhatsApp oder ruf einfach an.</p></li>
+      <li class="card step"><span class="step-no">02</span><h3 data-i18n="st2_h">Termin bestätigen</h3><p data-i18n="st2_t">Wir bestätigen deinen Termin persönlich.</p></li>
+      <li class="card step"><span class="step-no">03</span><h3 data-i18n="st3_h">Wohlfühlen</h3><p data-i18n="st3_t">Komm vorbei und gönn dir deinen Moment.</p></li>
+    </ol>
+    <div class="faq reveal">
+      <details><summary data-i18n="q1">Wie buche ich einen Termin?</summary><p data-i18n="a1">Am schnellsten geht es per WhatsApp oder telefonisch. Wir bestätigen deinen Termin persönlich.</p></details>
+      <details><summary data-i18n="q2">Wo finde ich das Studio?</summary><p><span data-i18n="a2">Weststraße 3, 06126 Halle (Saale), im Einkaufszentrum Eselsmühle. Ein Klick auf die Adresskarte öffnet die Route.</span> <a href="#standort" data-i18n="a2_link">Zur Karte</a></p></details>
+      <details><summary data-i18n="q3">Kann ich vorher Fragen stellen?</summary><p data-i18n="a3">Ja, schreib uns einfach per WhatsApp oder ruf an. Wir beraten dich gern.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="termin" aria-labelledby="book-h">
+  <div class="wrap">
+    <div class="card book reveal">
+      <div class="book-side">
+        <div class="eyebrow" data-i18n="book_eyebrow">Termin buchen</div>
+        <h2 id="book-h" data-i18n="book_title">Ihr Moment wartet</h2>
+        <p data-i18n="book_intro">Senden Sie uns Ihre Terminanfrage mit Wunschleistung, Datum und Uhrzeit. Wir bestätigen Ihren Termin persönlich.</p>
+        <div class="cfg" id="cfg-note"><span class="ph" data-i18n="ph_cfg">Nicht konfiguriert</span><span data-i18n="book_cfg">Die Online-Buchung ist noch nicht eingerichtet. Anfragen werden derzeit weder gesendet noch gespeichert.</span></div>
+      </div>
+      <form class="book-form" id="book-form" novalidate>
+        <div class="f"><label for="f-name" data-i18n="f_name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="f-tel" data-i18n="f_tel">Telefonnummer</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        <div class="f full"><label for="f-svc" data-i18n="f_svc">Leistung</label>
+          <select id="f-svc" name="service" required>
+            <option value="" data-i18n="f_svc_ph">Bitte wählen</option>
+            <option value="Gesichtspflege" data-i18n="s1_t">Gesichtspflege</option>
+            <option value="Make-up" data-i18n="s2_t">Make-up</option>
+            <option value="Augenbrauen & Wimpern" data-i18n="s3_t">Augenbrauen &amp; Wimpern</option>
+            <option value="Hände & Nägel" data-i18n="s4_t">Hände &amp; Nägel</option>
+            <option value="Styling" data-i18n="s5_t">Styling</option>
+            <option value="Beratung" data-i18n="s6_t">Beratung</option>
+          </select></div>
+        <div class="f"><label for="f-date" data-i18n="f_date">Wunschdatum</label><input id="f-date" name="date" type="date" required></div>
+        <div class="f"><label for="f-time" data-i18n="f_time">Wunschuhrzeit</label><input id="f-time" name="time" type="time" required></div>
+        <div class="f full"><label for="f-msg" data-i18n="f_msg">Nachricht (optional)</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+        <div class="f full check"><input id="f-consent" name="consent" type="checkbox" required><label for="f-consent"><span data-i18n="f_consent">Ich habe die</span> <a href="#datenschutz" data-i18n="f_consent_link">Datenschutzerklärung</a> <span data-i18n="f_consent_end">gelesen.</span></label></div>
+        <div class="form-actions">
+          <button class="btn btn-gold" type="submit" id="btn-send" data-i18n="btn_send">Terminanfrage senden</button>
+          <button class="btn btn-line" type="button" id="btn-wa" data-i18n="btn_wa">Per WhatsApp anfragen</button>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ======= KONTAKT / ÖFFNUNGSZEITEN / STANDORT ======= -->
+<section id="kontakt" aria-labelledby="ct-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow reveal" data-i18n="ct_eyebrow">Kontakt</div>
+      <h2 id="ct-h" class="reveal" data-i18n="ct_title">Besuchen Sie uns</h2>
+      <div class="divider reveal" aria-hidden="true"><b></b></div>
+    </div>
+    <div class="contact" data-stagger>
+      <div class="card info">
+        <h3 data-i18n="ct_h">Kontakt</h3>
+        <dl>
+          <div><dt data-i18n="ct_tel">Telefon</dt><dd><a href="tel:+491639244456" dir="ltr">0163 9244456</a></dd></div>
+          <div><dt data-i18n="ct_mail">E-Mail</dt><dd><span class="ph" data-i18n="ph_soon">Folgt</span></dd></div>
+          <div><dt data-i18n="ct_addr">Adresse</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Weststra%C3%9Fe%203%2C%2006126%20Halle%20(Saale)" target="_blank" rel="noopener noreferrer" dir="ltr">Weststraße 3, 06126 Halle (Saale)</a></dd></div>
+        </dl>
+      </div>
+      <div class="card info">
+        <h3 data-i18n="hrs_h">Öffnungszeiten</h3>
+        <ul class="hours">
+          <li><span data-i18n="d1">Montag</span><span class="ph" data-i18n="ph_soon">Folgt</span></li>
+          <li><span data-i18n="d2">Dienstag</span><span class="ph" data-i18n="ph_soon">Folgt</span></li>
+          <li><span data-i18n="d3">Mittwoch</span><span class="ph" data-i18n="ph_soon">Folgt</span></li>
+          <li><span data-i18n="d4">Donnerstag</span><span class="ph" data-i18n="ph_soon">Folgt</span></li>
+          <li><span data-i18n="d5">Freitag</span><span class="ph" data-i18n="ph_soon">Folgt</span></li>
+          <li><span data-i18n="d6">Samstag</span><span class="ph" data-i18n="ph_soon">Folgt</span></li>
+          <li><span data-i18n="d7">Sonntag</span><span class="ph" data-i18n="ph_soon">Folgt</span></li>
+        </ul>
+      </div>
+      <div class="card info" id="social">
+        <h3 data-i18n="soc_h">Social Media</h3>
+        <dl>
+          <div><dt>Instagram</dt><dd><a id="lnk-ig" class="btn btn-line" href="#social" aria-disabled="true">Instagram</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a id="lnk-wa" class="btn btn-line" href="#social" aria-disabled="true">WhatsApp</a></dd></div>
+          <div><dd id="soc-note" class="ph-text" style="font-size:.88rem" data-i18n="soc_note">Die Links sind noch nicht konfiguriert.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="card map reveal" id="standort">
+      <div class="map-in">
+        <h3 data-i18n="map_h">Standort in Halle (Saale)</h3>
+        <a class="loc3d" href="https://www.google.com/maps/search/?api=1&amp;query=Weststra%C3%9Fe%203%2C%2006126%20Halle%20(Saale)" target="_blank" rel="noopener noreferrer" aria-label="Weststraße 3, 06126 Halle (Saale) – in Google Maps öffnen" data-i18n-attr="aria-label:map_aria">
+          <span class="pin-wrap" aria-hidden="true"><span class="pin"></span></span>
+          <span class="l-text">
+            <strong dir="ltr">Weststraße 3<br>06126 Halle (Saale)</strong>
+            <small data-i18n="map_in">im Einkaufszentrum Eselsmühle</small>
+            <span class="go"><span data-i18n="map_open">Auf der Karte öffnen</span> <i aria-hidden="true"></i></span>
+          </span>
+        </a>
+        <p style="margin:0;font-size:.88rem" data-i18n="map_note">Ein Klick öffnet Google Maps in einem neuen Tab. Vorher werden keine Daten geladen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======= IMPRESSUM ======= -->
+<section class="legal" id="impressum" aria-labelledby="imp-h">
+  <div class="wrap">
+    <h2 id="imp-h" data-i18n="imp_h">Impressum</h2>
+    <div class="notice warn"><span class="ph" data-i18n="ph">Platzhalter</span><span data-i18n="legal_warn">Diese Texte sind Platzhalter und müssen vor der Veröffentlichung rechtlich geprüft und vervollständigt werden.</span></div>
+    <h3 data-i18n="imp_1">Angaben gemäß § 5 DDG</h3>
+    <p>GASAL BEAUTY CENTER<br><span class="ph" data-i18n="ph_owner">Inhaber/in folgt</span><br><span dir="ltr">Weststraße 3, 06126 Halle (Saale)</span></p>
+    <h3 data-i18n="imp_2">Kontakt</h3>
+    <p><span data-i18n="ct_tel">Telefon</span>: <span class="ph" data-i18n="ph_soon">Folgt</span><br><span data-i18n="ct_mail">E-Mail</span>: <span class="ph" data-i18n="ph_soon">Folgt</span></p>
+    <h3 data-i18n="imp_3">Umsatzsteuer-ID</h3>
+    <p><span class="ph" data-i18n="ph_if">Falls vorhanden</span></p>
+  </div>
+</section>
+
+<!-- ======= DATENSCHUTZ ======= -->
+<section class="legal" id="datenschutz" aria-labelledby="dp-h" style="padding-top:0;border-top:0">
+  <div class="wrap">
+    <h2 id="dp-h" data-i18n="dp_h">Datenschutzerklärung</h2>
+    <h3 data-i18n="dp_1">1. Verantwortliche Stelle</h3>
+    <p><span class="ph" data-i18n="ph_owner">Inhaber/in folgt</span></p>
+    <h3 data-i18n="dp_2">2. Technik dieser Website</h3>
+    <p data-i18n="dp_2t">Diese Website lädt Schriften und Skripte von ihrem eigenen Server und verwendet keine Cookies und keine Tracking-Dienste. Ihre Spracheinstellung wird nur lokal in Ihrem Browser gespeichert.</p>
+    <h3 data-i18n="dp_3">3. Hosting</h3>
+    <p><span class="ph" data-i18n="ph_host">Hosting-Anbieter folgt</span></p>
+    <h3 data-i18n="dp_4">4. Terminanfrage</h3>
+    <p data-i18n="dp_4t">Daten aus dem Terminformular werden erst übermittelt, wenn ein Formular-Dienst oder WhatsApp eingerichtet ist. Die genaue Beschreibung ergänzt das Studio dann hier.</p>
+    <h3 data-i18n="dp_5">5. Ihre Rechte</h3>
+    <p><span class="ph" data-i18n="ph">Platzhalter</span> <span class="ph-text" data-i18n="dp_5t">Auskunft, Berichtigung, Löschung und Beschwerde bei der Aufsichtsbehörde – Text folgt nach rechtlicher Prüfung.</span></p>
+  </div>
+</section>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildergalerie" data-i18n-attr="aria-label:lb_label">
+  <div class="lb-count" id="lb-count" aria-live="polite"></div>
+  <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Schließen" data-i18n-attr="aria-label:lb_close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Vorheriges Bild" data-i18n-attr="aria-label:lb_prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Nächstes Bild" data-i18n-attr="aria-label:lb_next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-stage"><img class="lb-img" id="lb-img" alt=""></div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <img src="assets/gasal-logo-256.webp" width="84" height="84" alt="GASAL BEAUTY CENTER" loading="lazy">
+    <strong style="font-family:'Cormorant Garamond',serif;letter-spacing:.3em;font-weight:600;color:var(--gold-hi)">GASAL BEAUTY CENTER</strong>
+    <nav aria-label="Fußzeile" data-i18n-attr="aria-label:foot_label">
+      <a href="#termin" data-i18n="nav_booking">Termin</a>
+      <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+      <a href="#impressum" data-i18n="imp_h">Impressum</a>
+      <a href="#datenschutz" data-i18n="dp_h">Datenschutzerklärung</a>
+    </nav>
+    <small>© 2026 GASAL BEAUTY CENTER · Halle (Saale)</small>
+  </div>
+</footer>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   KONFIGURATION – hier später die echten Daten eintragen
+   ===================================================================== */
+const CONFIG = {
+  whatsappNumber: '491639244456',   // Nummer aus dem Google-Eintrag; bitte vom Studio bestätigen lassen. // z. B. '49XXXXXXXXXX' (Ländervorwahl ohne + und ohne 0). Leer = nicht konfiguriert
+  instagramUrl:   'https://www.instagram.com/gasal_beauty_halle/',   // z. B. 'https://www.instagram.com/...'. Leer = nicht konfiguriert
+  formEndpoint:   ''    // URL eines Formular-Dienstes (POST, JSON). Leer = nicht konfiguriert
+};
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse  = matchMedia('(pointer: coarse)').matches;
+const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+
+/* =====================================================================
+   Sprachen: Deutsch (aus dem HTML gelesen) + Persisch
+   ===================================================================== */
+const AR = {
+  meta_title:'GASAL BEAUTY CENTER | مركز تجميل في هاله (زاله)',
+  meta_desc:'GASAL BEAUTY CENTER – مركز تجميل في هاله (زاله). جمال وعناية وأناقة. اطلبي موعدك.',
+  skip:'انتقل إلى المحتوى', intro_skip:'تخطي', brand_label:'GASAL BEAUTY CENTER – الصفحة الرئيسية',
+  nav_label:'القائمة الرئيسية', lang_label:'اختيار اللغة', menu_open:'فتح القائمة',
+  nav_home:'الرئيسية', nav_about:'من نحن', nav_services:'الخدمات', nav_prices:'الأسعار', nav_gallery:'المعرض', nav_reviews:'التقييمات', nav_booking:'حجز موعد', nav_contact:'اتصل بنا',
+  hero_eyebrow:'مركز تجميل · هاله (زاله)', hero_sub:'جمالكِ. أناقتكِ. لحظتكِ.',
+  cta_book:'اطلبي موعدًا', cta_services:'اكتشفي خدماتنا', scroll:'مرّر',
+  ph:'مكان محجوز', ph_price:'السعر لاحقًا', ph_soon:'لاحقًا', ph_addr:'الشارع والرمز البريدي لاحقًا', ph_cfg:'غير مُعدّ', ph_owner:'اسم المالك لاحقًا', ph_if:'إن وُجد', ph_host:'مزوّد الاستضافة لاحقًا',
+  about_eyebrow:'من نحن', about_title:'جمال بمعايير راقية',
+  about_lead:'أهلًا بكِ في GASAL BEAUTY CENTER – مركز التجميل الخاص بكِ في هاله (زاله).',
+  about_p1:'هنا يكون جمالكِ وعنايتكِ وراحتكِ في المقام الأول، في أجواء أنيقة وهادئة.',
+  about_ph:'سيضيف المركز نصًّا شخصيًّا عن المركز والفريق والتدريب.',
+  svc_eyebrow:'خدماتنا', svc_title:'عناية تشعرين بها', svc_intro:'مجموعة من فئات الجمال لدينا.',
+  svc_notice:'هذه فئات تجريبية. سيستبدلها المركز بالخدمات الفعلية.', svc_ask:'اطلبي موعدًا',
+  s1_t:'العناية بالبشرة', s1_d:'جلسات عناية لبشرة مشرقة ومتألقة.',
+  s2_t:'المكياج', s2_d:'مكياج أنيق للأيام العادية والمناسبات الخاصة.',
+  s3_t:'الحواجب والرموش', s3_d:'تشكيل وإبراز لنظرة معبّرة.',
+  s4_t:'اليدان والأظافر', s4_d:'يدان مُعتنى بهما وأظافر جميلة.',
+  s5_t:'التصفيف', s5_d:'مظهر متناسق يناسبكِ.',
+  s6_t:'الاستشارة', s6_d:'استشارة شخصية حول العناية والمنتجات.',
+  price_eyebrow:'قائمة الأسعار', price_title:'أسعار واضحة', price_note:'يُدخل المركز الأسعار بنفسه. لم يتم اختلاق أي سعر.',
+  gal_eyebrow:'المعرض', gal_title:'لمحات', gal_intro:'صور تعبيرية للإلهام (ليست صور المركز). ستُضاف صور حقيقية لاحقًا.', gal_ph:'الصورة لاحقًا',
+  ba_eyebrow:'قبل وبعد', ba_title:'الفرق', ba_before:'قبل', ba_after:'بعد', ba_slider:'شريط المقارنة قبل وبعد', ba_carousel:'أمثلة قبل وبعد', ba_prev:'السابق', ba_next:'التالي', ba_hint:'اسحب المقبض الذهبي للمقارنة · مرّر جانبًا لمزيد من الأمثلة',
+  ba_note:'الشريط يعمل الآن. سيضيف المركز صورًا حقيقية قبل وبعد (بموافقة العميلات).',
+  rev_eyebrow:'تقييمات العميلات', rev_title:'آراء عميلاتنا', rev_notice:'تظهر هنا تقييمات حقيقية فقط. لا توجد اقتباسات مختلقة.',
+  rev_ph:'سيُضاف تقييم حقيقي لاحقًا.', rev_name:'الاسم لاحقًا',
+  book_eyebrow:'حجز موعد', book_title:'لحظتكِ بانتظاركِ',
+  book_intro:'أرسلي طلب موعدكِ مع الخدمة والتاريخ والوقت المفضّلين. سنؤكد الموعد معكِ شخصيًّا.',
+  book_cfg:'الحجز عبر الإنترنت غير مُعدّ بعد. لا يتم حاليًّا إرسال الطلبات ولا حفظها.',
+  f_name:'الاسم', f_tel:'رقم الهاتف', f_svc:'الخدمة', f_svc_ph:'يرجى الاختيار', f_date:'التاريخ المفضّل', f_time:'الوقت المفضّل', f_msg:'رسالة (اختياري)',
+  f_consent:'لقد قرأتُ', f_consent_link:'سياسة الخصوصية', f_consent_end:'.',
+  btn_send:'إرسال طلب الموعد', btn_wa:'الطلب عبر واتساب',
+  ct_eyebrow:'اتصل بنا', ct_title:'زورونا', ct_h:'التواصل', ct_tel:'الهاتف', ct_mail:'البريد الإلكتروني', ct_addr:'العنوان',
+  hrs_h:'ساعات العمل', d1:'الاثنين', d2:'الثلاثاء', d3:'الأربعاء', d4:'الخميس', d5:'الجمعة', d6:'السبت', d7:'الأحد',
+  soc_h:'وسائل التواصل', soc_note:'الروابط غير مُعدّة بعد.',
+  studio_tag:'تصوّر ثلاثي الأبعاد · وليس صورة للاستوديو', studio_aria:'تصوّر ثلاثي الأبعاد لاستوديو تجميل (وليس صورة للاستوديو)', lb_label:'معرض الصور', lb_close:'إغلاق', lb_prev:'الصورة السابقة', lb_next:'الصورة التالية',
+  faq_eyebrow:'من المفيد معرفته', faq_title:'بكل بساطة', st1_h:'أرسلي رسالة', st1_t:'راسلينا عبر واتساب أو اتصلي بنا.', st2_h:'تأكيد الموعد', st2_t:'نؤكد موعدكِ معكِ شخصيًّا.', st3_h:'استمتعي', st3_t:'تفضّلي بالزيارة وامنحي نفسكِ لحظتكِ.',
+  q1:'كيف أحجز موعدًا؟', a1:'الأسرع عبر واتساب أو الهاتف. نؤكد موعدكِ شخصيًّا.',
+  q2:'أين أجد الاستوديو؟', a2:'Weststraße 3, 06126 Halle (Saale)، داخل مركز التسوق Eselsmühle. بنقرة على بطاقة العنوان تُفتح الوجهة.', a2_link:'إلى الخريطة',
+  q3:'هل يمكنني السؤال قبل الموعد؟', a3:'نعم، راسلينا عبر واتساب أو اتصلي بنا. يسعدنا أن نقدّم لكِ النصيحة.',
+  bar_label:'تواصل سريع', bar_call:'اتصال', bar_route:'الاتجاهات',
+  map_h:'الموقع في هاله (زاله)', map_note:'بنقرة واحدة تُفتح خرائط Google في تبويب جديد. لا يتم تحميل أي بيانات قبل النقر.', map_in:'داخل مركز التسوق Eselsmühle', map_open:'افتح في الخريطة', map_aria:'Weststraße 3, 06126 Halle (Saale) – افتح في خرائط Google',
+  legal_warn:'هذه النصوص مؤقتة ويجب مراجعتها قانونيًّا وإكمالها قبل النشر.',
+  imp_h:'البيانات القانونية (Impressum)', imp_1:'بيانات وفق § 5 DDG', imp_2:'التواصل', imp_3:'رقم ضريبة القيمة المضافة',
+  dp_h:'سياسة الخصوصية', dp_1:'1. الجهة المسؤولة', dp_2:'2. تقنية هذا الموقع',
+  dp_2t:'يحمّل هذا الموقع الخطوط والنصوص البرمجية من خادمه الخاص ولا يستخدم ملفات تعريف الارتباط ولا أدوات تتبّع. يُحفظ اختيار اللغة محليًّا في متصفحكِ فقط.',
+  dp_3:'3. الاستضافة', dp_4:'4. طلب الموعد',
+  dp_4t:'لا تُرسَل بيانات نموذج الموعد إلا بعد إعداد خدمة نماذج أو واتساب. سيضيف المركز الوصف الدقيق هنا لاحقًا.',
+  dp_5:'5. حقوقكِ', dp_5t:'الاطلاع والتصحيح والحذف والشكوى لدى جهة الرقابة – النص لاحقًا بعد المراجعة القانونية.',
+  foot_label:'التذييل'
+};
+const MSG = {
+  de:{
+    cfg:'Die Online-Buchung ist noch nicht eingerichtet. Ihre Anfrage wurde NICHT gesendet.',
+    wa:'WhatsApp ist noch nicht konfiguriert. Ihre Anfrage wurde NICHT gesendet.',
+    invalid:'Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Datenschutzerklärung.',
+    sending:'Wird gesendet …', ok:'Ihre Anfrage wurde übermittelt. Wir melden uns bei Ihnen.',
+    fail:'Die Übermittlung ist fehlgeschlagen. Bitte versuchen Sie es später erneut.',
+    zoom:'Bild vergrößern', igOff:'Instagram – nicht konfiguriert', waOff:'WhatsApp – nicht konfiguriert', socDone:'', menuClose:'Menü schließen', menuOpen:'Menü öffnen',
+    waText:(d)=>`Terminanfrage GASAL BEAUTY CENTER\nName: ${d.name}\nTelefon: ${d.tel}\nLeistung: ${d.service}\nDatum: ${d.date}\nUhrzeit: ${d.time}${d.message?'\nNachricht: '+d.message:''}`
+  },
+  ar:{
+    cfg:'الحجز عبر الإنترنت غير مُعدّ بعد. لم يتم إرسال طلبكِ.',
+    wa:'واتساب غير مُعدّ بعد. لم يتم إرسال طلبكِ.',
+    invalid:'يرجى ملء جميع الحقول المطلوبة وتأكيد سياسة الخصوصية.',
+    sending:'جارٍ الإرسال …', ok:'تم إرسال طلبكِ. سنتواصل معكِ.',
+    fail:'فشل الإرسال. يرجى المحاولة لاحقًا.',
+    zoom:'تكبير الصورة', igOff:'إنستغرام – غير مُعدّ', waOff:'واتساب – غير مُعدّ', socDone:'', menuClose:'إغلاق القائمة', menuOpen:'فتح القائمة',
+    waText:(d)=>`طلب موعد GASAL BEAUTY CENTER\nالاسم: ${d.name}\nالهاتف: ${d.tel}\nالخدمة: ${d.service}\nالتاريخ: ${d.date}\nالوقت: ${d.time}${d.message?'\nرسالة: '+d.message:''}`
+  }
+};
+let lang = 'de';
+const I18N = { de:{}, ar:AR };
+const parseAttr = s => s.split(';').map(p => p.split(':')).filter(p=>p.length===2);
+
+/* Deutsche Originaltexte aus dem HTML sichern */
+$$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if(!(k in I18N.de)) I18N.de[k] = el.textContent; });
+$$('[data-i18n-attr]').forEach(el => parseAttr(el.dataset.i18nAttr).forEach(([a,k]) => { if(!(k in I18N.de)) I18N.de[k] = el.getAttribute(a) || ''; }));
+
+function setLang(l, persist=true){
+  lang = l;
+  const dict = I18N[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  $$('[data-i18n]').forEach(el => { const t = dict[el.dataset.i18n]; if(t !== undefined) el.textContent = t; });
+  $$('[data-i18n-attr]').forEach(el => parseAttr(el.dataset.i18nAttr).forEach(([a,k]) => { const t = dict[k]; if(t !== undefined) el.setAttribute(a,t); }));
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+  const og = document.querySelector('meta[property="og:locale"]'); if(og) og.content = l==='ar' ? 'ar_AR' : 'de_DE';
+  updateMenuLabel(); updateSocial(); refreshStatus();
+  try{ if(persist) localStorage.setItem('gasal-lang', l); }catch(e){}
+  if(window.__layout3D) window.__layout3D();
+  if(hasGSAP) requestAnimationFrame(()=>ScrollTrigger.refresh());
+}
+$$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+/* =====================================================================
+   Navigation (Header, Menü, aktive Links)
+   ===================================================================== */
+const header = $('#header'), nav = $('#nav'), menuBtn = $('#menu-btn');
+const onScroll = () => header.classList.toggle('scrolled', scrollY > 40);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+function updateMenuLabel(){ menuBtn.setAttribute('aria-label', MSG[lang][nav.classList.contains('open') ? 'menuClose':'menuOpen']); }
+function setMenu(open){
+  nav.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+  updateMenuLabel();
+}
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+$$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+addEventListener('keydown', e => {
+  if(e.key === 'Escape' && nav.classList.contains('open')){ setMenu(false); menuBtn.focus(); }
+  if(e.key === 'Tab' && nav.classList.contains('open')){
+    const f = [menuBtn, ...$$('#nav a'), ...$$('.lang button')];
+    const first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+matchMedia('(min-width:1061px)').addEventListener('change', e => { if(e.matches) setMenu(false); });
+
+const sections = $$('#nav a').map(a => ({a, el: $(a.getAttribute('href'))})).filter(x => x.el);
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ sections.forEach(s => s.a.classList.toggle('active', s.el === e.target)); }
+  }), {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(s => io.observe(s.el));
+}
+
+/* =====================================================================
+   Termin-Formular (keine Schein-Buchung!)
+   ===================================================================== */
+const form = $('#book-form'), statusEl = $('#status');
+let lastStatus = null;
+function showStatus(key, kind){
+  lastStatus = key ? {key, kind} : null;
+  refreshStatus();
+}
+function refreshStatus(){
+  if(!lastStatus){ statusEl.textContent=''; statusEl.className='status'; return; }
+  statusEl.textContent = MSG[lang][lastStatus.key];
+  statusEl.className = 'status show' + (lastStatus.kind === 'err' ? ' err' : '');
+}
+(function setMinDate(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  $('#f-date').min = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+})();
+const formData = () => Object.fromEntries(new FormData(form).entries());
+const configured = { wa: /^\d{6,15}$/.test(CONFIG.whatsappNumber), ig: /^https:\/\//.test(CONFIG.instagramUrl), form: /^https:\/\//.test(CONFIG.formEndpoint) };
+if(configured.form || configured.wa) $('#cfg-note').style.display = configured.form ? 'none' : '';
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if(!form.checkValidity()){ form.reportValidity(); showStatus('invalid','err'); return; }
+  if(!configured.form){ showStatus('cfg','err'); return; }
+  showStatus('sending');
+  try{
+    const res = await fetch(CONFIG.formEndpoint, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body:JSON.stringify(formData())});
+    if(res.ok){ showStatus('ok'); form.reset(); } else showStatus('fail','err');
+  }catch(err){ showStatus('fail','err'); }
+});
+$('#btn-wa').addEventListener('click', () => {
+  if(!form.checkValidity()){ form.reportValidity(); showStatus('invalid','err'); return; }
+  if(!configured.wa){ showStatus('wa','err'); return; }
+  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(MSG[lang].waText(formData()))}`;
+  window.open(url, '_blank', 'noopener');
+});
+/* Leistungs-Karte → Formular vorbelegen */
+$$('[data-pick]').forEach(b => b.addEventListener('click', () => {
+  $('#f-svc').value = b.dataset.pick;
+  $('#termin').scrollIntoView({behavior: reduced ? 'auto':'smooth'});
+  setTimeout(() => $('#f-name').focus({preventScroll:true}), reduced ? 0 : 700);
+}));
+
+/* Social-Links */
+function updateSocial(){
+  const ig = $('#lnk-ig'), wa = $('#lnk-wa'), note = $('#soc-note');
+  if(configured.ig){ ig.href = CONFIG.instagramUrl; ig.target = '_blank'; ig.rel = 'noopener'; ig.removeAttribute('aria-disabled'); ig.textContent = 'Instagram'; }
+  else { ig.textContent = MSG[lang].igOff; ig.setAttribute('aria-disabled','true'); }
+  if(configured.wa){ wa.href = `https://wa.me/${CONFIG.whatsappNumber}`; wa.target = '_blank'; wa.rel = 'noopener'; wa.removeAttribute('aria-disabled'); wa.textContent = 'WhatsApp'; }
+  else { wa.textContent = MSG[lang].waOff; wa.setAttribute('aria-disabled','true'); }
+  if(configured.ig && configured.wa) note.style.display = 'none';
+  /* Schnellkontakt (feste Leiste / Knopf) folgt derselben Konfiguration */
+  ['#ab-wa','#wa-float'].forEach(sel => { const el = $(sel); if(!el) return; if(configured.wa){ el.href = `https://wa.me/${CONFIG.whatsappNumber}`; } else { el.style.display = 'none'; } });
+}
+$$('#lnk-ig,#lnk-wa').forEach(a => a.addEventListener('click', ev => { if(a.getAttribute('aria-disabled') === 'true') ev.preventDefault(); }));
+
+/* Vorher/Nachher-Regler */
+const baTrack = $('#ba-track'), baCards = $$('.ba-card'), baCount = $('#ba-count'), baPrev = $('#ba-prev'), baNext = $('#ba-next'), baCtrl = $('#ba-ctrl');
+baCards.forEach(card => {
+  const ba = $('.ba', card), range = $('.ba-range', card), grab = $('.ba-grab', card);
+  const set = v => { v = Math.min(100, Math.max(0, v)); ba.style.setProperty('--pos', v + '%'); range.value = v; };
+  range.addEventListener('input', () => set(+range.value));
+  let drag = false;
+  const move = e => { const r = ba.getBoundingClientRect(); set((e.clientX - r.left)/r.width*100); };
+  grab.addEventListener('pointerdown', e => { drag = true; try{ grab.setPointerCapture(e.pointerId); }catch(_){} move(e); e.preventDefault(); });
+  grab.addEventListener('pointermove', e => { if(drag) move(e); });
+  const end = () => { drag = false; };
+  grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end); grab.addEventListener('lostpointercapture', end);
+});
+/* Nur Karten mit beiden Fotos zeigen; ohne Fotos bleibt ein Platzhalter-Beispiel */
+function baUpdate(){ baTrackSync(); }
+const visCards = () => baCards.filter(c => !c.hidden);
+function baTrackSync(){
+  const cs = visCards(); if(!cs.length) return;
+  const mid = baTrack.scrollLeft + baTrack.clientWidth/2;
+  let idx = 0, best = 1e9;
+  cs.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth/2 - mid); if(d < best){ best = d; idx = i; } });
+  baCount.textContent = (idx + 1) + ' / ' + cs.length;
+  baPrev.disabled = idx === 0; baNext.disabled = idx === cs.length - 1;
+  baTrack.dataset.idx = idx;
+}
+function baGo(delta){
+  const cs = visCards(), i = Math.min(cs.length - 1, Math.max(0, (+baTrack.dataset.idx || 0) + delta)), c = cs[i]; if(!c) return;
+  baTrack.scrollTo({left: c.offsetLeft - (baTrack.clientWidth - c.offsetWidth)/2, behavior: reduced ? 'auto' : 'smooth'});
+}
+baPrev.addEventListener('click', () => baGo(-1)); baNext.addEventListener('click', () => baGo(1));
+baTrack.addEventListener('keydown', e => { if(e.target !== baTrack) return; if(e.key === 'ArrowRight'){ baGo(1); e.preventDefault(); } if(e.key === 'ArrowLeft'){ baGo(-1); e.preventDefault(); } });
+let baRaf = 0; baTrack.addEventListener('scroll', () => { if(!baRaf) baRaf = requestAnimationFrame(() => { baRaf = 0; baTrackSync(); }); }, {passive:true});
+addEventListener('resize', baTrackSync);
+$$('.ba-layer').forEach(l => l.addEventListener('photo', baUpdate));
+baUpdate();
+
+/* 3D-Neigung der Leistungs-Karten (nur Maus, nicht bei „Bewegung reduzieren“) */
+if(!coarse && !reduced){
+  $$('[data-tilt]').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
+      c.style.transform = `perspective(900px) rotateX(${(.5-y)*7}deg) rotateY(${(x-.5)*9}deg) translateZ(0)`;
+      c.style.setProperty('--mx', x*100+'%'); c.style.setProperty('--my', y*100+'%'); c.style.setProperty('--tx', ((x-.5)*2).toFixed(3)); c.style.setProperty('--ty', ((y-.5)*2).toFixed(3));
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+}
+
+/* Adress-Kachel: kleine 3D-Neigung (Maus und Finger) */
+if(!reduced){
+  $$('.loc3d').forEach(el => {
+    const tilt = (x, y) => { const r = el.getBoundingClientRect(); el.style.setProperty('--ry', (((x - r.left)/r.width) - .5)*16 + 'deg'); el.style.setProperty('--rx', (.5 - ((y - r.top)/r.height))*12 + 'deg'); };
+    const reset = () => { el.style.setProperty('--rx','0deg'); el.style.setProperty('--ry','0deg'); };
+    el.addEventListener('pointermove', e => { if(e.pointerType !== 'touch') tilt(e.clientX, e.clientY); }, {passive:true});
+    el.addEventListener('pointerleave', reset);
+    el.addEventListener('touchmove', e => { const t = e.touches[0]; if(t) tilt(t.clientX, t.clientY); }, {passive:true});
+    el.addEventListener('touchend', reset, {passive:true});
+  });
+}
+
+/* =====================================================================
+   Three.js – Hero: Logo-Medaille, goldene Reflexe, Partikel
+   ===================================================================== */
+const heroEl = $('#top');
+
+/* =====================================================================
+   Foto-Plätze: Bilder aus assets/photos/ werden automatisch eingesetzt,
+   sobald die Dateien vorhanden sind. Ohne Datei bleibt die elegante Fläche.
+   ===================================================================== */
+$$('[data-photo]').forEach(el => {
+  const src = el.dataset.photo, im = new Image();
+  im.decoding = 'async';
+  im.onload = () => {
+    if(el.classList.contains('ba-layer')){ el.style.backgroundImage = `url("${src}")`; }
+    else {
+      const img = document.createElement('img');
+      img.src = src; img.alt = el.dataset.alt || ''; img.decoding = 'async'; img.loading = 'lazy';
+      if(el.classList.contains('tile')) img.className = 'tile-photo';
+      el.prepend(img);
+    }
+    el.classList.add('has-photo');
+    el.dispatchEvent(new CustomEvent('photo'));
+  };
+  im.src = src;
+});
+
+/* =====================================================================
+   Gemeinsame 3D-Helfer
+   ===================================================================== */
+function webglOK(){
+  try{
+    const probe = document.createElement('canvas');
+    const g = probe.getContext('webgl2') || probe.getContext('webgl');
+    if(!g) return false;
+    const lose = g.getExtension('WEBGL_lose_context'); if(lose) lose.loseContext();
+    return true;
+  }catch(err){ return false; }
+}
+/* Studio-Beleuchtung als Umgebung: dunkle Kuppel + Softboxen → realistische Metall-Reflexe */
+function makeEnv(renderer){
+  const env = new THREE.Scene();
+  env.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({color:0x0a0806, side:THREE.BackSide})));
+  const panel = (w, h, pos, col, k) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color:new THREE.Color(col).multiplyScalar(k), side:THREE.DoubleSide}));
+    m.position.set(pos[0], pos[1], pos[2]); m.lookAt(0, 0, 0); env.add(m);
+  };
+  panel(10, 6, [-11, 7, 7], 0xfff0d8, 7);
+  panel(3, 11, [12, 2, 5], 0xffe2b0, 6);
+  panel(12, 2.5, [0, -9, 3], 0xc89850, 2.2);
+  panel(8, 4, [0, 11, -7], 0xfff5e0, 3.5);
+  panel(4, 6, [-2, 1, -14], 0xd9b070, 2.5);
+  const pm = new THREE.PMREMGenerator(renderer);
+  const tex = pm.fromScene(env, 0.03).texture;
+  pm.dispose();
+  return tex;
+}
+const lathe = (pts, mat, seg=48) => new THREE.Mesh(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg), mat);
+function normalize(group, size){           // Mittelpunkt in den Ursprung, größte Ausdehnung = 1
+  const box = new THREE.Box3().setFromObject(group), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  group.children.forEach(ch => ch.position.sub(c));
+  const k = 1 / Math.max(s.x, s.y, s.z);
+  const outer = new THREE.Group(); outer.add(group); group.scale.setScalar(k);
+  return outer;
+}
+
+/* Materialien (eigene Modelle – keine fremden Dateien) */
+function makeMaterials(){
+  return {
+    gold:   new THREE.MeshStandardMaterial({color:0xdcb872, metalness:1, roughness:.2}),
+    goldSoft:new THREE.MeshStandardMaterial({color:0xcfa95e, metalness:1, roughness:.38}),
+    black:  new THREE.MeshStandardMaterial({color:0x0d0c0c, metalness:.5, roughness:.26}),
+    rose:   new THREE.MeshStandardMaterial({color:0x9a2e40, metalness:.08, roughness:.36}),
+    champ:  new THREE.MeshStandardMaterial({color:0xe7d4b0, metalness:.15, roughness:.55}),
+    bristle:new THREE.MeshStandardMaterial({color:0xefe2c9, metalness:0, roughness:.8}),
+    glass:  new THREE.MeshPhysicalMaterial({color:0xfff2dc, metalness:0, roughness:.04, transparent:true, opacity:.2, clearcoat:1, clearcoatRoughness:.05, envMapIntensity:1.8, side:THREE.DoubleSide, depthWrite:false}),
+    liquid: new THREE.MeshStandardMaterial({color:0xc99646, metalness:.25, roughness:.14, transparent:true, opacity:.92}),
+    polish: new THREE.MeshStandardMaterial({color:0x7b1d33, metalness:.2, roughness:.1})
+  };
+}
+function buildProducts(M){
+  const P = {};
+  P.lipstick = () => {
+    const g = new THREE.Group();
+    g.add(lathe([[0,-1.1],[.47,-1.1],[.49,-1.06],[.49,-.1],[0,-.1]], M.gold));
+    g.add(lathe([[.4,-.1],[.5,-.1],[.5,.4],[.4,.4]], M.black));
+    g.add(lathe([[.4,.38],[.44,.4],[.44,.56],[.38,.58],[0,.58]], M.gold));
+    const bg = new THREE.CylinderGeometry(.34, .34, .85, 40, 6); bg.translate(0, .58 + .425, 0);
+    const pos = bg.attributes.position;
+    for(let i=0;i<pos.count;i++){ const y = pos.getY(i); if(y > 1.3){ pos.setY(i, y + pos.getX(i)*.5 - .02*Math.abs(pos.getZ(i))); } }
+    bg.computeVertexNormals();
+    g.add(new THREE.Mesh(bg, M.rose));
+    return normalize(g);
+  };
+  P.brush = () => {
+    const g = new THREE.Group();
+    g.add(lathe([[0,-1.5],[.11,-1.48],[.17,-1.15],[.21,-.4],[.2,.3],[.15,.58],[0,.6]], M.black));
+    g.add(lathe([[.15,.56],[.2,.62],[.21,1.1],[.17,1.2],[0,1.2]], M.gold));
+    g.add(lathe([[.16,1.15],[.24,1.4],[.27,1.8],[.2,2.25],[.09,2.5],[0,2.55]], M.bristle));
+    return normalize(g);
+  };
+  P.serum = () => {
+    const g = new THREE.Group();
+    g.add(lathe([[0,-1],[.55,-1],[.62,-.9],[.62,.35],[.5,.6],[.28,.72],[.28,.9],[0,.9]], M.glass));
+    g.add(lathe([[0,-.95],[.5,-.95],[.55,-.85],[.55,.12],[0,.12]], M.liquid));
+    g.add(lathe([[.29,.7],[.34,.72],[.34,1.05],[.3,1.08],[0,1.08]], M.gold));
+    g.add(lathe([[0,1.05],[.18,1.07],[.23,1.4],[.17,1.8],[.07,2],[0,2.03]], M.black));
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.6,12), M.glass); tube.position.y = .1; g.add(tube);
+    return normalize(g);
+  };
+  P.compact = () => {
+    const g = new THREE.Group();
+    g.add(lathe([[0,0],[1.1,0],[1.12,.04],[1.12,.3],[0,.3]], M.gold));
+    g.add(lathe([[0,.3],[1.08,.3],[1.1,.34],[1.1,.52],[1.05,.56],[0,.56]], M.goldSoft));
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.72, .035, 12, 64), M.gold); ring.rotation.x = Math.PI/2; ring.position.y = .565; g.add(ring);
+    const inlay = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .02, 48), M.black); inlay.position.y = .565; g.add(inlay);
+    return normalize(g);
+  };
+  P.polish = () => {
+    const g = new THREE.Group();
+    g.add(lathe([[0,-.5],[.5,-.5],[.55,-.44],[.55,.3],[.4,.5],[.2,.55],[.2,.7],[0,.7]], M.glass));
+    g.add(lathe([[0,-.46],[.46,-.46],[.5,-.4],[.5,.25],[.2,.42],[0,.42]], M.polish));
+    g.add(lathe([[.21,.68],[.27,.7],[.27,1.55],[.22,1.6],[0,1.6]], M.black));
+    g.add(lathe([[.275,.7],[.28,.75],[.28,.85],[.275,.87]], M.gold));
+    return normalize(g);
+  };
+  P.jar = () => {
+    const g = new THREE.Group();
+    g.add(lathe([[0,-.5],[.95,-.5],[1,-.42],[1,.3],[.95,.35],[0,.35]], M.black));
+    g.add(lathe([[0,.35],[1.02,.35],[1.04,.39],[1.04,.78],[.98,.83],[0,.83]], M.gold));
+    g.add(lathe([[1.03,.52],[1.05,.52],[1.05,.6],[1.03,.6]], M.champ));
+    return normalize(g);
+  };
+  P.medal = () => {
+    const g = new THREE.Group();
+    const tex = new THREE.TextureLoader().load('assets/gasal-logo-medal.webp', () => { if(window.__layout3D) window.__layout3D(); });
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
+    const R = .5, T = .11;
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(R, R, T, 96, 1, false), M.gold); rim.rotation.x = Math.PI/2; g.add(rim);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(R, .022, 20, 120), M.gold);
+    [1,-1].forEach(sg => { const r = ring.clone(); r.position.z = sg*T/2; g.add(r); });
+    const faceMat = new THREE.MeshStandardMaterial({map:tex, emissiveMap:tex, emissive:0xffffff, emissiveIntensity:.55, metalness:.35, roughness:.32});
+    const face = new THREE.Mesh(new THREE.CircleGeometry(R*.965, 128), faceMat); face.position.z = T/2 + .004; g.add(face);
+    const back = face.clone(); back.rotation.y = Math.PI; back.position.z = -T/2 - .004; g.add(back);
+    const outer = new THREE.Group(); outer.add(g);
+    return outer;
+  };
+  return P;
+}
+
+/* =====================================================================
+   Szene 1: schwebende Kosmetikprodukte (eine feste Leinwand, folgt dem Scrollen)
+   ===================================================================== */
+function initScene(){
+  const canvas = $('#scene'); if(!canvas || !webglOK()) return;
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'}); }catch(err){ return; }
+  const small = innerWidth < 860 || coarse;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  scene.environment = makeEnv(renderer);
+  const FOV = 30, DIST = 16;
+  const camera = new THREE.PerspectiveCamera(FOV, 1, .1, 80); camera.position.set(0, 0, DIST);
+  const key = new THREE.DirectionalLight(0xffe6bd, 1.6); key.position.set(-4, 6, 8); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffd08a, 1.2); rim.position.set(6, 2, -4); scene.add(rim);
+  scene.add(new THREE.AmbientLight(0x2a2118, 1.2));
+
+  const P = buildProducts(makeMaterials());
+  /* Anker: hero = relativ zur Bühne (#hero-stage); sonst relativ zu einem Element, nur auf breiten Bildschirmen */
+  const heroDefs = [
+    {k:'medal', fx:0, fy:0, s:.96, rx:.04, rz:0, spin:0, osc:.55, par:.06, alt:{fx:-.34, fy:.3, s:.46}, altM:{fx:0, fy:0, s:.92}}
+  ];
+  const sideDefs = small ? [] : [
+    {k:'medal', sel:'#leistungen .sec-head', side: 1, s:190, dy:-.3, rx:.05, rz:0, spin:0, osc:.6, par:.05},
+    {k:'medal', sel:'#preise .sec-head',     side:-1, s:170, dy:-.3, rx:.05, rz:0, spin:0, osc:.6, par:.1},
+    {k:'medal', sel:'#galerie .sec-head',    side: 1, s:190, dy:-.3, rx:.05, rz:0, spin:0, osc:.6, par:-.05},
+    {k:'medal', sel:'#kontakt .sec-head',    side:-1, s:170, dy:-.3, rx:.05, rz:0, spin:0, osc:.6, par:.08}
+  ];
+  const objs = [];
+  [...heroDefs.map(d => ({...d, hero:true})), ...sideDefs].forEach((d, i) => {
+    const o = P[d.k](); o.userData = {...d, i}; scene.add(o); objs.push(o);
+  });
+
+  /* feiner goldener Staub */
+  const N = small ? 90 : 220, pp = new Float32Array(N*3), seed = new Float32Array(N*2);
+  for(let i=0;i<N;i++){ pp[i*3] = (Math.random()-.5)*26; pp[i*3+1] = (Math.random()-.5)*16; pp[i*3+2] = -6 + Math.random()*10; seed[i*2] = .05 + Math.random()*.16; seed[i*2+1] = Math.random()*6.283; }
+  const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pp,3)); dg.setAttribute('aSeed', new THREE.BufferAttribute(seed,2));
+  const dm = new THREE.ShaderMaterial({
+    uniforms:{t:{value:0}, pr:{value:renderer.getPixelRatio()}}, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    vertexShader:`attribute vec2 aSeed; uniform float t; uniform float pr; varying float vA;
+      void main(){ vec3 p = position; p.y = mod(p.y + t*aSeed.x + 8.0, 16.0) - 8.0; p.x += sin(t*.3 + aSeed.y)*.4;
+        vec4 mv = modelViewMatrix*vec4(p,1.0); gl_PointSize = (1.2 + aSeed.x*10.0) * pr * (14.0 / -mv.z); gl_Position = projectionMatrix*mv;
+        vA = .25 + .75*(.5+.5*sin(t*1.1 + aSeed.y*3.0)); }`,
+    fragmentShader:`varying float vA; void main(){ float d = length(gl_PointCoord-.5); float a = smoothstep(.5,.0,d); a *= a; gl_FragColor = vec4(1.0,.86,.5,a*vA*.8); }`
+  });
+  const dust = new THREE.Points(dg, dm); scene.add(dust);
+
+  let W = 1, H = 1, visH = 1, anchors = [];
+  const stage = $('#hero-stage');
+  function layout(){
+    W = Math.max(1, innerWidth); H = Math.max(1, innerHeight);
+    renderer.setSize(W, H, false);
+    camera.aspect = W/H; camera.updateProjectionMatrix();
+    visH = 2*Math.tan(THREE.MathUtils.degToRad(FOV/2))*DIST;
+    const sy = scrollY;
+    const sr = stage.getBoundingClientRect();
+    anchors = objs.map(o => {
+      const d = o.userData;
+      if(d.hero){
+        const ph = document.getElementById('hero-photo'), on = ph && ph.classList.contains('has-photo');
+        const q = on ? (W < 860 ? (d.altM||d.alt) : d.alt) : d;
+        return {x: sr.left + sr.width/2 + q.fx*sr.width, y: sr.top + sy + sr.height/2 + q.fy*sr.height, px: q.s*sr.width};
+      }
+      const el = $(d.sel); if(!el) return null;
+      const r = el.getBoundingClientRect();
+      return {x: W/2 + d.side*Math.min(520, W*.36), y: r.top + sy + r.height*(.5 + d.dy), px: d.s};
+    });
+    dm.uniforms.pr.value = renderer.getPixelRatio();
+    renderOnce();
+  }
+  window.__layout3D = layout;
+  const hp = document.getElementById('hero-photo'); if(hp) hp.addEventListener('photo', () => setTimeout(layout, 60));
+
+  /* Zeiger → leichte Parallaxe */
+  const ptr = {x:0, y:0, tx:0, ty:0};
+  addEventListener('pointermove', e => { if(e.pointerType === 'touch') return; ptr.tx = (e.clientX/W)*2 - 1; ptr.ty = (e.clientY/H)*2 - 1; }, {passive:true});
+  const tAim = e => { const t = e.touches[0]; if(t){ ptr.tx = (t.clientX/W)*2 - 1; ptr.ty = (t.clientY/H)*2 - 1; } };
+  heroEl.addEventListener('touchstart', tAim, {passive:true}); heroEl.addEventListener('touchmove', tAim, {passive:true});
+  heroEl.addEventListener('touchend', () => { ptr.tx = 0; ptr.ty = 0; }, {passive:true});
+
+  function update(time){
+    const sy = scrollY;
+    ptr.x += (ptr.tx - ptr.x)*.06; ptr.y += (ptr.ty - ptr.y)*.06;
+    dm.uniforms.t.value = time;
+    const mob = W < 860 && !!document.querySelector('#hero-photo.has-photo'), mt = mob ? Math.min(1, Math.max(0, sy/(H*.33))) : 0;
+    if(mob !== update.m || mt !== update.t){ update.m = mob; update.t = mt; heroEl.style.setProperty('--ht', mt.toFixed(3)); }
+    objs.forEach((o, i) => {
+      const a = anchors[i], d = o.userData;
+      if(!a){ o.visible = false; return; }
+      const py = a.y - sy*(1 + d.par) - (d.hero && mob ? mt*H*1.15 : 0);
+      const vis = py > -H*.5 && py < H*1.5;
+      o.visible = vis; if(!vis) return;
+      const bob = reduced ? 0 : Math.sin(time*.9 + i*1.7)*.045;
+      o.position.set(((a.x - W/2)/H)*visH, -((py - H/2)/H)*visH + bob*visH*.25, d.hero ? 0 : -1);
+      o.scale.setScalar((a.px/H)*visH);
+      const sp = reduced ? 0 : time*d.spin;
+      const sr = reduced ? 0 : sy*.0016*Math.sign(d.spin || 1);
+      if(d.osc){ o.rotation.set(d.rx + (reduced?0:Math.sin(time*.4 + i)*.05) + ptr.y*.15*(d.hero?1:0), (reduced?.25:Math.sin(time*.5 + i*1.3)*d.osc) + (reduced?0:Math.sin(sy*.002 + i)*.25) + ptr.x*.45*(d.hero?1:0), d.rz); return; }
+      o.rotation.set(d.rx + Math.sin(time*.45 + i)*.05*(reduced?0:1) + ptr.y*.12*(d.hero?1:0), .6 + sp + sr + ptr.x*.35*(d.hero?1:0), d.rz);
+    });
+  }
+  function renderOnce(){ update(reduced ? 1.7 : dm.uniforms.t.value); renderer.render(scene, camera); heroEl.classList.add('gl-ready'); }
+
+  let running = false, raf = 0, t0 = performance.now(), last = 0;
+  function frame(now){
+    if(!running) return; raf = requestAnimationFrame(frame);
+    if(small && now - last < 33) return; last = now;
+    update((now - t0)/1000); renderer.render(scene, camera);
+  }
+  function start(){ if(!running && !reduced){ running = true; t0 = performance.now() - dm.uniforms.t.value*1000; raf = requestAnimationFrame(frame); } }
+  function stop(){ running = false; cancelAnimationFrame(raf); }
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+  if(reduced){ let q = 0; addEventListener('scroll', () => { if(q) return; q = requestAnimationFrame(() => { q = 0; renderOnce(); }); }, {passive:true}); }
+
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); heroEl.classList.remove('gl-ready'); canvas.style.display = 'none'; });
+  canvas.addEventListener('webglcontextrestored', () => { canvas.style.display = ''; layout(); start(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+  layout(); start();
+  document.fonts && document.fonts.ready.then(layout);
+  /* Seitenhöhe ändert sich (Bilder, Sprache, Aufklappen) → Anker neu berechnen */
+  if('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(layout, 160); }).observe(document.body);
+}
+
+/* =====================================================================
+   Szene 2: räumliche Visualisierung eines Beauty-Studios (Über uns)
+   – eine Visualisierung, kein Foto des echten Studios –
+   ===================================================================== */
+function initStudio(){
+  if(!document.getElementById('studio-canvas')) return;
+  const box = $('#studio'), canvas = $('#studio-canvas'); if(!box || !canvas) return;
+  if(!webglOK()){ box.classList.add('no-gl'); return; }
+  let renderer;
+  try{ renderer = new THREE.WebGLRenderer({canvas, antialias:!coarse, alpha:false, powerPreference:'high-performance'}); }catch(err){ box.classList.add('no-gl'); return; }
+  const small = innerWidth < 860 || coarse;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.4 : 1.75));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor(0x070605, 1);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x070605);
+  scene.fog = new THREE.Fog(0x070605, 7, 17);
+  scene.environment = makeEnv(renderer);
+  const camera = new THREE.PerspectiveCamera(38, 1, .1, 60);
+  const M = makeMaterials();
+  const matte = (c, r=.8, m=0) => new THREE.MeshStandardMaterial({color:c, roughness:r, metalness:m});
+  const glow = (c, k) => new THREE.MeshStandardMaterial({color:0x000000, emissive:c, emissiveIntensity:k, roughness:.5});
+
+  /* Raum */
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshStandardMaterial({color:0x0f0d0b, metalness:.85, roughness:.3, envMapIntensity:.7}));
+  floor.rotation.x = -Math.PI/2; scene.add(floor);
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), matte(0x1b1611, .85)); wall.position.set(0, 3, -3.4); scene.add(wall);
+  const side = (x, ry) => { const w = new THREE.Mesh(new THREE.PlaneGeometry(10, 6), matte(0x15110d, .9)); w.position.set(x, 3, 0.4); w.rotation.y = ry; scene.add(w); };
+  side(-2.7, Math.PI/2); side(2.7, -Math.PI/2);
+  /* Bogen-Nische mit warmem Licht */
+  const arcR = 1.15, archG = new THREE.Group(); archG.position.set(0, 0, -3.36); scene.add(archG);
+  const archTop = new THREE.Mesh(new THREE.TorusGeometry(arcR, .04, 12, 64, Math.PI), M.gold); archTop.position.y = 2.2; archG.add(archTop);
+  [-arcR, arcR].forEach(x => { const b = new THREE.Mesh(new THREE.BoxGeometry(.08, 2.2, .06), M.gold); b.position.set(x, 1.1, 0); archG.add(b); });
+  const arcShape = new THREE.Shape(); arcShape.moveTo(-arcR, 0); arcShape.lineTo(-arcR, 2.2); arcShape.absarc(0, 2.2, arcR, Math.PI, 0, true); arcShape.lineTo(arcR, 0); arcShape.lineTo(-arcR, 0);
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128; const cx = cv.getContext('2d'); const gr = cx.createRadialGradient(64,70,4,64,64,90);
+  gr.addColorStop(0,'#ffe4b0'); gr.addColorStop(.45,'#c98f45'); gr.addColorStop(1,'#3a2410'); cx.fillStyle = gr; cx.fillRect(0,0,128,128);
+  const gtex = new THREE.CanvasTexture(cv); gtex.colorSpace = THREE.SRGBColorSpace;
+  const arcFill = new THREE.Mesh(new THREE.ShapeGeometry(arcShape, 24), new THREE.MeshBasicMaterial({map:gtex})); arcFill.position.z = .02; archG.add(arcFill);
+  const arcUV = arcFill.geometry.attributes.position, uv = new Float32Array(arcUV.count*2);
+  for(let i=0;i<arcUV.count;i++){ uv[i*2] = (arcUV.getX(i)+arcR)/(2*arcR); uv[i*2+1] = arcUV.getY(i)/(2.2+arcR); }
+  arcFill.geometry.setAttribute('uv', new THREE.BufferAttribute(uv,2));
+
+  /* Behandlungsliege */
+  const rbox = (w, h, d, r, mat) => {
+    const s = new THREE.Shape(), x = -w/2, y = -d/2;
+    s.moveTo(x+r,y); s.lineTo(x+w-r,y); s.quadraticCurveTo(x+w,y,x+w,y+r); s.lineTo(x+w,y+d-r); s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);
+    s.lineTo(x+r,y+d); s.quadraticCurveTo(x,y+d,x,y+d-r); s.lineTo(x,y+r); s.quadraticCurveTo(x,y,x+r,y);
+    const g = new THREE.ExtrudeGeometry(s, {depth:Math.max(.01,h-r), bevelEnabled:true, bevelThickness:r*.5, bevelSize:r*.5, bevelSegments:3, curveSegments:6});
+    g.rotateX(-Math.PI/2); return new THREE.Mesh(g, mat);
+  };
+  const bed = new THREE.Group(); bed.position.set(0, 0, -1.3); scene.add(bed);
+  const base = rbox(.7, .5, 1.9, .06, matte(0x120f0b, .5, .3)); base.position.y = 0; bed.add(base);
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(.78, .02, 2.0), M.gold); trim.position.y = .52; bed.add(trim);
+  const mat1 = rbox(.95, .2, 2.25, .09, matte(0xddc9a6, .55)); mat1.position.y = .54; bed.add(mat1);
+  const pillow = rbox(.7, .12, .42, .06, matte(0xe9dbc0, .6)); pillow.position.set(0, .78, -.85); bed.add(pillow);
+  /* Beistelltisch mit Produkten */
+  const tbl = new THREE.Group(); tbl.position.set(1.7, 0, -1.5); scene.add(tbl);
+  const tTop = new THREE.Mesh(new THREE.CylinderGeometry(.38, .38, .03, 40), M.gold); tTop.position.y = .92; tbl.add(tTop);
+  const tLeg = new THREE.Mesh(new THREE.CylinderGeometry(.03, .05, .9, 16), M.gold); tLeg.position.y = .46; tbl.add(tLeg);
+  const tBase = new THREE.Mesh(new THREE.CylinderGeometry(.22, .24, .03, 32), M.gold); tBase.position.y = .015; tbl.add(tBase);
+  const P = buildProducts(M);
+  const jar = P.jar(); jar.scale.setScalar(.3); jar.position.set(-.1, 1.1, .05); tbl.add(jar);
+  const ser = P.serum(); ser.scale.setScalar(.42); ser.position.set(.12, 1.16, -.06); tbl.add(ser);
+  const lip = P.lipstick(); lip.scale.setScalar(.26); lip.position.set(.0, 1.08, .18); lip.rotation.z = .1; tbl.add(lip);
+  /* Spiegel mit LED-Ring */
+  const mir = new THREE.Group(); mir.position.set(-2.66, 1.55, -.8); mir.rotation.y = Math.PI/2; scene.add(mir);
+  mir.add(new THREE.Mesh(new THREE.CircleGeometry(.7, 64), new THREE.MeshStandardMaterial({color:0xaab0b8, metalness:1, roughness:.04})));
+  const led = new THREE.Mesh(new THREE.TorusGeometry(.73, .028, 12, 96), glow(0xffd9a0, 3.2)); led.position.z = .01; mir.add(led);
+  /* Regale rechts */
+  [1.35, 1.95].forEach((y, i) => {
+    const sh = new THREE.Mesh(new THREE.BoxGeometry(.4, .035, 1.5), M.gold); sh.position.set(2.5, y, -.7); scene.add(sh);
+    for(let k=0;k<4;k++){
+      const h = .14 + ((k*7+i*3)%4)*.045, b = new THREE.Mesh(new THREE.CylinderGeometry(.04,.045,h,18), k%2 ? M.glass : M.black);
+      b.position.set(2.5, y + .0175 + h/2, -1.3 + k*.4); scene.add(b);
+      if(k%2){ const l = new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,h*.7,16), M.liquid); l.position.copy(b.position); l.position.y -= h*.1; scene.add(l); }
+    }
+  });
+  /* Pendelleuchten + Lichtkegel */
+  [[-.9,-1.6],[.9,-1.0],[0,-.1]].forEach(([x, z], i) => {
+    const y = 2.55 - i*.12;
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(.09, 20, 14), glow(0xffd9a0, 4)); bulb.position.set(x, y, z); scene.add(bulb);
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(.004,.004,3.5-y+2,6), M.gold); cord.position.set(x, y + (3.5-y+2)/2, z); scene.add(cord);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(.7, y, 28, 1, true), new THREE.MeshBasicMaterial({color:0xffd9a0, transparent:true, opacity:.05, blending:THREE.AdditiveBlending, depthWrite:false, side:THREE.DoubleSide}));
+    cone.position.set(x, y/2, z); scene.add(cone);
+    const pl = new THREE.PointLight(0xffd29a, 6, 0, 2); pl.position.set(x, y - .1, z); scene.add(pl);
+  });
+  const arcLight = new THREE.PointLight(0xffb866, 9, 0, 2); arcLight.position.set(0, 1.6, -3.0); scene.add(arcLight);
+  scene.add(new THREE.AmbientLight(0x2a2118, .9));
+  /* Staub im Lichtkegel */
+  const SN = small ? 40 : 90, sp = new Float32Array(SN*3);
+  for(let i=0;i<SN;i++){ sp[i*3] = (Math.random()-.5)*4.6; sp[i*3+1] = Math.random()*3; sp[i*3+2] = -3 + Math.random()*4.5; }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp,3));
+  const dust = new THREE.Points(sg, new THREE.PointsMaterial({color:0xffe2b0, size:.02, transparent:true, opacity:.6, depthWrite:false, blending:THREE.AdditiveBlending})); scene.add(dust);
+
+  let W = 1, H = 1, prog = 0, inView = false, running = false, raf = 0, t0 = performance.now(), last = 0;
+  function size(){ const r = box.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); renderer.setSize(W, H, false); camera.aspect = W/H; camera.updateProjectionMatrix(); }
+  function progress(){ const r = box.getBoundingClientRect(), vh = innerHeight; prog = Math.min(1, Math.max(0, (vh - r.top)/(vh + r.height))); }
+  const E = t => t*t*(3 - 2*t);
+  function draw(time){
+    const k = E(prog), sway = reduced ? 0 : Math.sin(time*.25)*.12;
+    camera.position.set(-1.7 + 2.6*k + sway, 1.55 - .25*k, 8.2 - 3.4*k);
+    camera.lookAt(.2*k, 1.15, -1.8);
+    arcLight.intensity = 9 + (reduced ? 0 : Math.sin(time*.8)*.8);
+    dust.position.y = reduced ? 0 : Math.sin(time*.2)*.1;
+    renderer.render(scene, camera);
+  }
+  function frame(now){ if(!running) return; raf = requestAnimationFrame(frame); if(small && now - last < 33) return; last = now; progress(); draw((now - t0)/1000); }
+  function start(){ if(!running && inView && !reduced && !document.hidden){ running = true; raf = requestAnimationFrame(frame); } }
+  function stop(){ running = false; cancelAnimationFrame(raf); }
+  size(); progress(); draw(1.2);
+  if('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; inView ? (reduced ? (progress(), draw(1.2)) : start()) : stop(); }, {rootMargin:'120px'}).observe(box);
+  else { inView = true; start(); }
+  if(reduced) addEventListener('scroll', () => { if(inView){ progress(); draw(1.2); } }, {passive:true});
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); progress(); draw(1.2); }, 140); });
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); stop(); box.classList.add('no-gl'); });
+}
+
+
+/* Über uns: Foto gleitet beim Scrollen nach links – die Produkte rechts werden sichtbar */
+(function(){
+  const fig = document.querySelector('.about-photo'); if(!fig) return;
+  let cur = 0, target = 0, raf = 0;
+  const calc = () => {
+    const r = fig.getBoundingClientRect(), vh = innerHeight;
+    target = Math.min(1, Math.max(0, (vh*.8 - r.top) / (vh*.65)));
+  };
+  const apply = () => { fig.style.setProperty('--px', (8 + cur*86).toFixed(2) + '%'); };
+  const tick = () => { raf = 0; cur += (target - cur)*(reduced ? 1 : .14); if(Math.abs(target - cur) > .002){ raf = requestAnimationFrame(tick); } else cur = target; apply(); };
+  const on = () => { calc(); if(!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', on, {passive:true}); addEventListener('resize', on);
+  on();
+})();
+
+/* Hero: funkelnder Sternenhimmel (leichtgewichtig, 2D-Canvas) */
+function starField(cv, hero, fixed){
+  if(!cv || !cv.getContext || !hero) return;
+  const ctx = cv.getContext('2d'); if(!ctx) return;
+  let W = 0, H = 0, bw = 0, stars = [], run = false, raf = 0, vis = true, last = 0;
+  const tints = [[255,255,255],[255,244,214],[255,214,120],[255,140,190],[170,120,255],[110,190,255],[90,240,205],[255,170,110],[190,150,255]];
+  function build(){
+    const dpr = Math.min(devicePixelRatio || 1, fixed ? 1.25 : 1.5), r = fixed ? {width:cv.clientWidth, height:cv.clientHeight} : hero.getBoundingClientRect();
+    W = Math.max(1, r.width); H = Math.max(1, r.height); bw = W;
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.round(fixed ? Math.min(300, Math.max(80, W*H/(W < 700 ? 11000 : 5200))) : Math.min(460, Math.max(150, W*H/3300)));
+    stars = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, r:(.45 + Math.pow(Math.random(),3)*1.9)*(fixed ? 1.5 : 1), ph:Math.random()*6.283, sp:.6 + Math.random()*2.6, c:tints[(Math.random()*tints.length)|0], big:Math.random() < .1, glow:Math.random() < (fixed ? .5 : .28)}));
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(const s of stars){
+      const a = reduced ? .7 : .22 + .78*(.5 + .5*Math.sin(t*s.sp + s.ph));
+      const col = `${s.c[0]},${s.c[1]},${s.c[2]}`;
+      if(s.glow || s.big){
+        const R = s.r*(s.big ? 9 : 5.5)*(.75 + .25*a), g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, R);
+        g.addColorStop(0, `rgba(${col},${(a*.55).toFixed(3)})`); g.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(s.x, s.y, R, 0, 6.283); ctx.fill();
+      }
+      ctx.fillStyle = `rgba(${col},${Math.min(1, a*(s.big?1.1:.95)).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.283); ctx.fill();
+      if(s.big){
+        const L = 9 + 8*a; ctx.strokeStyle = `rgba(${col},${(a*.6).toFixed(3)})`; ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.moveTo(s.x-L, s.y); ctx.lineTo(s.x+L, s.y); ctx.moveTo(s.x, s.y-L); ctx.lineTo(s.x, s.y+L); ctx.stroke();
+      }
+    }
+  }
+  function frame(now){ if(!run) return; raf = requestAnimationFrame(frame); if(now - last < 40) return; last = now; draw(now/1000); }
+  function start(){ if(!run && !reduced && vis && !document.hidden){ run = true; raf = requestAnimationFrame(frame); } }
+  function stop(){ run = false; cancelAnimationFrame(raf); }
+  build(); draw(1.3); start();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if(fixed && Math.abs(cv.clientWidth - bw) < 2 && cv.clientHeight < H + 160) return; build(); draw(1.3); }, 150); });
+  document.addEventListener('visibilitychange', () => { document.hidden ? stop() : start(); });
+  if(!fixed && 'IntersectionObserver' in window) new IntersectionObserver(es => { vis = es[0].isIntersecting; vis ? start() : stop(); }).observe(hero);
+}
+starField(document.getElementById('hero-stars'), document.getElementById('top'), false);
+starField(document.getElementById('sky-stars'), document.getElementById('top'), true);
+
+if(window.THREE){ initScene(); initStudio(); }
+
+/* =====================================================================
+   Galerie-Lightbox (nur für Kacheln mit echtem Foto)
+   ===================================================================== */
+(function(){
+  const lb = $('#lb'); if(!lb) return;
+  const img = $('#lb-img'), count = $('#lb-count'), bClose = $('#lb-close'), bPrev = $('#lb-prev'), bNext = $('#lb-next');
+  let items = [], idx = 0, opener = null, busy = false;
+  const dur = ms => reduced ? 0 : ms;
+  const ease = 'cubic-bezier(.22,.8,.2,1)';
+  $$('.tile').forEach(t => t.addEventListener('photo', () => {
+    t.removeAttribute('aria-disabled'); t.tabIndex = 0; t.setAttribute('aria-label', MSG[lang].zoom);
+  }));
+  const photoOf = t => t.querySelector('.tile-photo');
+  function show(i, dir){
+    idx = (i + items.length) % items.length;
+    const src = photoOf(items[idx]).src;
+    count.textContent = String(idx+1).padStart(2,'0') + ' / ' + String(items.length).padStart(2,'0');
+    const swap = () => { img.src = src; img.alt = items[idx].getAttribute('aria-label') || ''; };
+    if(!dir){ swap(); return; }
+    busy = true;
+    img.animate([{opacity:1, transform:'none'},{opacity:0, transform:`translateX(${-dir*36}px)`}], {duration:dur(170), easing:'ease-in', fill:'forwards'}).onfinish = () => {
+      swap();
+      const go = () => { img.animate([{opacity:0, transform:`translateX(${dir*36}px)`},{opacity:1, transform:'none'}], {duration:dur(380), easing:ease, fill:'forwards'}).onfinish = () => { busy = false; }; };
+      img.decode ? img.decode().then(go, go) : go();
+    };
+  }
+  function open(tile){
+    items = $$('.tile.has-photo'); if(!items.length) return;
+    opener = tile; idx = Math.max(0, items.indexOf(tile));
+    lb.classList.add('open'); document.documentElement.style.overflow = 'hidden';
+    show(idx, 0);
+    const tr = tile.getBoundingClientRect();
+    lb.animate([{opacity:0},{opacity:1}], {duration:dur(300), fill:'both'});
+    const go = () => {
+      const fr = img.getBoundingClientRect();
+      if(fr.width && !reduced){
+        const dx = (tr.left + tr.width/2) - (fr.left + fr.width/2), dy = (tr.top + tr.height/2) - (fr.top + fr.height/2), s = Math.min(tr.width/fr.width, tr.height/fr.height);
+        img.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`, opacity:.4},{transform:'none', opacity:1}], {duration:620, easing:ease, fill:'both'});
+      }
+      bClose.focus({preventScroll:true});
+    };
+    img.decode ? img.decode().then(go, go) : go();
+  }
+  function close(){
+    if(!lb.classList.contains('open')) return;
+    lb.animate([{opacity:1},{opacity:0}], {duration:dur(220), fill:'both'}).onfinish = () => {
+      lb.classList.remove('open'); document.documentElement.style.overflow = '';
+      img.getAnimations().forEach(a => a.cancel()); lb.getAnimations().forEach(a => a.cancel());
+      opener && opener.focus({preventScroll:true});
+    };
+  }
+  const step = d => { if(!busy && items.length > 1) show(idx + d, d); };
+  const rtl = () => document.documentElement.dir === 'rtl';
+  $$('.tile').forEach(t => t.addEventListener('click', () => { if(t.classList.contains('has-photo')) open(t); }));
+  bClose.addEventListener('click', close);
+  bPrev.addEventListener('click', () => step(-1)); bNext.addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if(e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+  document.addEventListener('keydown', e => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    else if(e.key === 'ArrowRight') step(rtl() ? -1 : 1);
+    else if(e.key === 'ArrowLeft') step(rtl() ? 1 : -1);
+    else if(e.key === 'Tab'){ const f = [bClose, bPrev, bNext].filter(b => b.offsetParent !== null), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
+  });
+  let sx = null; const stg = $('.lb-stage');
+  stg.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stg.addEventListener('pointerup', e => { if(sx === null) return; const dx = e.clientX - sx; sx = null; if(Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+})();
+
+
+/* =====================================================================
+   GSAP: Intro, Hero-Einlauf, Scroll-Animationen
+   ===================================================================== */
+const introEl = $('#intro');
+function finishIntro(){
+  document.documentElement.classList.remove('intro-on');
+  try{ sessionStorage.setItem('gasal-intro','1'); }catch(e){}
+  if(window.__layout3D) window.__layout3D();
+}
+function playHero(delay=0){
+  if(!hasGSAP || reduced) return;
+  gsap.fromTo('[data-h]', {y:34, opacity:0}, {y:0, opacity:1, duration:1.1, ease:'power3.out', stagger:.14, delay, clearProps:'transform'});
+  gsap.fromTo('#scene', {opacity:0}, {opacity:1, duration:1.8, ease:'power2.out', delay});
+}
+
+if(document.documentElement.classList.contains('intro-on')){
+  if(!hasGSAP){ finishIntro(); }
+  else {
+    const ring = $('#intro-ring'), len = 2*Math.PI*97;
+    gsap.set(ring, {strokeDasharray:len, strokeDashoffset:len});
+    gsap.set('[data-h]', {opacity:0}); gsap.set('#scene', {opacity:0});
+    gsap.set('#intro-logo', {opacity:0, scale:.82});
+    gsap.set('#intro-name', {opacity:0, letterSpacing:'.8em'});
+    let done = false;
+    const end = () => { if(done) return; done = true; tl.kill(); gsap.to(introEl, {opacity:0, duration:.7, ease:'power2.inOut', onComplete(){ introEl.style.display='none'; finishIntro(); }}); playHero(.15); };
+    const tl = gsap.timeline({onComplete:end});
+    tl.to(ring, {strokeDashoffset:0, duration:1.5, ease:'power2.inOut'})
+      .to('#intro-logo', {opacity:1, scale:1, duration:1.1, ease:'power3.out'}, .5)
+      .to('#intro-name', {opacity:1, letterSpacing:'.38em', duration:1.2, ease:'power2.out'}, .8)
+      .to({}, {duration:.55});
+    $('#intro-skip').addEventListener('click', end);
+    setTimeout(end, 7000);                       // Sicherheitsnetz
+  }
+} else {
+  playHero(.05);
+}
+
+if(hasGSAP && !reduced){
+  /* Reveal-Animationen */
+  $$('.reveal').forEach(el => gsap.from(el, {y:38, opacity:0, duration:1.1, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 90%', once:true}}));
+  $$('[data-stagger]').forEach(g => gsap.from(g.children, {y:46, opacity:0, duration:1, ease:'power3.out', stagger:.12, scrollTrigger:{trigger:g, start:'top 88%', once:true}}));
+  $$('.divider').forEach(d => gsap.from(d, {scaleX:0, opacity:0, duration:1.2, ease:'power2.out', scrollTrigger:{trigger:d, start:'top 92%', once:true}}));
+  /* Hero: Scroll-Fortschritt steuert die 3D-Szene, Text blendet weich aus */
+  gsap.to('.hero-copy', {yPercent:-14, opacity:.15, ease:'none', scrollTrigger:{trigger:'#top', start:'top top', end:'bottom 25%', scrub:true}});
+  /* Lesefortschritt */
+  gsap.to('#progress', {scaleX:1, ease:'none', scrollTrigger:{trigger:document.body, start:'top top', end:'bottom bottom', scrub:.3}});
+}
+
+/* Sprache wiederherstellen */
+let saved = null; try{ saved = localStorage.getItem('gasal-lang'); }catch(e){}
+if(saved === 'ar') setLang('ar', false); else { updateSocial(); refreshStatus(); }
+document.fonts && document.fonts.ready.then(() => hasGSAP && ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
