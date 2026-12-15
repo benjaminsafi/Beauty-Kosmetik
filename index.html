@@ -1683,7 +1683,7 @@ function initScene(){
       return buf[3] > 200;
     }catch(_){ return null; }
   }
-  function renderOnce(){ update(reduced ? 1.7 : dm.uniforms.t.value); renderer.render(scene, camera); const ok = verify(); if(ok === null || ok) heroEl.classList.add('gl-ready'); else heroEl.classList.remove('gl-ready'); }
+  function renderOnce(){ update(reduced ? 1.7 : dm.uniforms.t.value); renderer.render(scene, camera); const ok = verify(); if(ok) heroEl.classList.add('gl-ready'); else if(ok === false || !heroEl.classList.contains('gl-ready')) heroEl.classList.remove('gl-ready'); }
 
   let running = false, raf = 0, t0 = performance.now(), last = 0, vf = 0;
   function frame(now){
